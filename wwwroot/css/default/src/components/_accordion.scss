@@ -1,0 +1,41 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Accordion
+\***************/
+
+.accordion {
+    &-header {
+        position: relative;
+        padding: spacing(s) spacing(m) spacing(s) spacing(s);
+        @include font(spacing(xs), font(s), weight(bold), 1, color(black));
+        background: color(white);
+        cursor: pointer;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: spacing(s);
+            transform: translateY(-50%) rotate(90deg);
+            width: 9px;
+            height: 15px;
+            background: url('/assets/icons/chevron-nav.svg') 50% / contain;
+            transition: $trans--fast;
+        }
+
+        &.accordion--open::after {
+            transform: translateY(-50%) rotate(270deg);
+        }
+    }
+
+    &-content {
+        display: none;
+        margin: 0 0 35px;
+
+        > *:last-child {
+            margin: 0;
+        }
+    }
+}

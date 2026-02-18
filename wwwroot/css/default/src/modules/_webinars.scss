@@ -1,0 +1,180 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Webinars
+\***************/
+
+.webinars.module {
+
+    .search-panel {
+        display: flex;
+
+        .form_field {
+            margin: 0;
+        }
+
+        label {
+            display: none;
+        }
+
+        .searchAll {
+            flex: 1;
+        }
+
+        input {
+            border: 0;
+            border-right: 1px solid #707070;
+            outline: none;
+        }
+    }
+
+    .featured {
+        .module-callout .module-item-body {
+            background: none;
+        }
+
+        .button-book {
+            display: none !important;
+        }
+    }
+
+    .module-item {
+        margin: 0 0 spacing(l);
+
+        &s {
+            margin: 0;
+        }
+
+        @include device(phone) {
+            margin: 0 0 rem(30);
+            padding: 0;
+        }
+    }
+
+    .module-listings {
+        @include responsive(padding-top, 125px, phone);
+    }
+}
+
+.landing-grid-webinars {
+
+    .row > div > div > *:last-child {
+        margin: 0;
+    }
+
+    .row:first-of-type > div {
+        &:first-of-type {
+            padding-right: 0;
+
+            @include responsive(padding-right, rem(10), ipad)
+        }
+
+        &:last-of-type {
+            padding-left: 0;
+
+            @include responsive(padding-left, rem(10), ipad)
+        }
+    }
+
+    h2 {
+        margin: 0 0 rem(25);
+    }
+
+    .video {
+
+        &::before {
+            display: none;
+        }
+
+        &-button {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, .7);
+            cursor: pointer;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 80px;
+                height: 80px;
+                background-image: url('/assets/icons/play.svg');
+            }
+        }
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 500px;
+
+        @include responsive(min-height, 300px, ipad)
+    }
+
+    .summary, .features, .main-content {
+        padding: rem(50) rem(40);
+        background: color(white);
+    }
+
+    .benefits {
+        padding: rem(50) rem(40);
+        background: url(/assets/graphics/training-cta-bg.svg);
+        @include mask-bg;
+
+        * {
+            color: color(white);
+        }
+
+        li::before {
+            background-image: url('/assets/icons/arrow-right--white.svg');
+        }
+
+        @include device(phone) {
+            margin: 0 0 spacing(m);
+            padding: rem(30);
+        }
+    }
+
+    .reviews, .presenter, .additional-info {
+        border-bottom: 1px solid color(primary);
+        margin: 0 0 rem(20);
+        padding: 0 0 rem(20);
+    }
+
+    .callout--webinars {
+        flex: initial;
+        width: 100%;
+
+        .label {
+            @include font(rem(40), 30px, weight(bold), 40px, color(black));
+            margin: rem(40) 0;
+
+            @include responsive(margin, spacing(s) 0, phone);
+        }
+
+        .module-callout {
+            margin: rem(-10);
+
+            @include responsive(margin, 0, phone);
+        }
+
+        .module-item {
+            padding: rem(10);
+
+            &-bgimage {
+                min-height: 270px;
+            }
+
+            @include responsive(padding, 0 0 spacing(s), phone);
+        }
+    }
+
+    .wj-embed-wrapper {
+        max-width: 100% !important;
+    }
+}

@@ -1,0 +1,16 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Calendar
+\***************/
+
+.calendar-container {
+    .button {
+        display: inline-block;
+
+        &.active {
+            background-color: color(primary);
+        }
+    }
+}

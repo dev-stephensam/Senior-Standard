@@ -1,0 +1,95 @@
+﻿/***************\
+   Colours
+\***************/
+$colorScheme: (
+    primary: #4e80c9,
+    primary2: #335383,
+    primary3: #7aa0d7,
+    primary4: #4572b3,
+    alt-primary: #335383,
+    secondary: #5a9e25,
+    alt-secondary: #f8fff2,
+    danger: #e05d5d,
+    warning: #f4e0bb,
+    grey: #f2f2f2,
+    grey-200: #515151,
+    grey-300: #515151,
+    grey-400: #a5a5a5,
+    grey-500: #404040,
+    grey-100: #e5e5e5,
+    brown: #717171,
+    brown2: #808080,
+    brown3: #727272,
+    brown4: #8a8a8a,
+    brown5: #cecece,
+    brown6: #c7c7c7,
+    brown7: #e2e2e2,
+    off-white: #f1f1f1,
+    off-white2: #efefef,
+    white: #fff,
+    off-white-alt: rgba(241, 241, 241, 0.6),
+    black: #000000,
+    dark: #101010,
+    light-green: #d2f5d9,
+    overlay: #00000066,
+    border: #CECECE,
+    mask-blue: #4e80c9,
+    mask-green: #3f9708
+);
+
+/***************\
+   Typography
+\***************/
+$font-family: "proxima-nova";
+$font-family-base: $font-family;
+
+$fontScheme: (
+    xxl: 48px,
+    xl: 40px,
+    l: 30px,
+    m: 20px,
+    s: 16px,
+    xs: 14px
+);
+
+$weightScheme: (
+    regular: 400,
+    medium: 500,
+    semi: 600,
+    bold: 700
+);
+
+$base-font--size: font(s);
+$base-font--weight: weight(regular);
+$base-font--line-height: 30px;
+
+/***************\
+   Spacing
+\***************/
+$spacingScheme: (
+    xxxl: 100px,
+    xxl: 65px,
+    xl: 60px, 
+    l: 50px,
+    m: 45px,
+    s: 20px,
+    xs: 16px, 
+    xxs: 8px
+);
+
+/***************\
+   Responsive
+\***************/
+$breakpoints: (
+phone: 575.98px,
+tablet: 767.98px,
+ipad: 1023.98px,
+laptop: 1400px,
+) !default;
+
+/***************\
+   Transitions
+\***************/
+$trans--fast: all 0.2s;
+$trans--normal: all 0.4s;
+$trans--slow: all 0.8s;

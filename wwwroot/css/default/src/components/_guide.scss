@@ -1,0 +1,180 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Guide Slider
+\***************/
+
+.guide {
+    margin: rem(100) 0 0;
+
+    > .dynamic_callout_container h3 {
+        margin: 0 0 rem(35);
+        text-align: center;
+
+        @include responsive(padding, 0 rem(40), tablet);
+    }
+
+    .nav-tabs {
+        display: flex;
+        justify-content: flex-start;
+        border-bottom: none;
+        padding: 0 rem(250) 0 rem(250);
+        z-index: 1;
+
+        @include responsive(padding, 0 rem(120), ipad);
+        @include responsive(padding, 0 rem(40), tablet);
+    }
+
+    .nav-tabs .nav-item {
+        border: none !important;
+        width: 25%;
+
+        img {
+            width: rem(57);
+            margin-bottom: rem(33);
+        }
+
+        span {
+            @include font(0, 18px, weight(bold), 24px, color(border));
+            text-align: center;
+        }
+    }
+
+    .tab-content {
+        margin-top: -2.75rem;
+        z-index: 0;
+    }
+
+    .slick {
+
+        &-track {
+            display: flex;
+        }
+
+        &-slide {
+            display: flex !important;
+            flex-wrap: wrap;
+            height: auto;
+
+            @include responsive(flex-direction, column-reverse, ipad);
+        }
+
+        &-prev {
+            @include responsive(left, rem(40), ipad);
+        }
+
+        &-next {
+            @include responsive(right, rem(40), ipad);
+        }
+    }
+
+    .img {
+        background-color: color(secondary);
+
+        @include device(ipad) {
+            width: 100% !important;
+            min-height: 300px;
+        }
+    }
+
+    .text {
+        display: flex;
+        flex-direction: column;
+        padding: rem(90) rem(160) rem(145) rem(50);
+        background: url(/assets/banner/mask-bg-1.svg);
+        @include mask-bg;
+
+        > *, .content > * {
+            color: color(white);
+        }
+
+        .content a {
+            color: color(white);
+            text-decoration: underline;
+        }
+
+        @include responsive(padding, rem(90) rem(40) rem(40), laptop);
+
+        @include device(ipad) {
+            padding: rem(40);
+            width: 100% !important;
+        }
+
+        @include responsive(flex, 1, phone);
+    }
+
+    .nav-tabs .nav-link {
+        @include image-size(20, rem(297));
+        padding: 0 1rem;
+        cursor: pointer;
+
+        img {
+            @include image-size(rem(110), rem(110));
+        }
+
+        @include responsive(padding, 0, tablet);
+    }
+
+    .link-pointer {
+        padding: 1.25rem 2.2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .button {
+            display: none;
+        }
+    }
+
+    .nav-tabs .nav-item.show .nav-link,
+    .nav-tabs .nav-link.slick-current {
+        filter: drop-shadow(0px 4px 5px #0000004d);
+        -webkit-filter: drop-shadow(0px 4px 7px #0000004d);
+        -moz-filter: drop-shadow(0px 4px 7px #0000004d);
+        background: none;
+        position: relative;
+
+        span {
+            color: color(black);
+        }
+
+        .link-pointer {
+            background: color(white);
+            clip-path: polygon(0% 0%, 100% 0, 100% 85%, 49% 100%, 0 84%);
+        }
+    }
+}
+
+.guide-alt {
+    margin: 0;
+    padding: rem(50) 0;
+    background: color(white);
+
+    .nav-tabs .nav-link {
+        filter: none !important;
+
+        .link-pointer {
+            height: calc(100% - 20px);
+        }
+
+        &.slick-current .link-pointer {
+            clip-path: none !important;
+            box-shadow: 0px 8px 15px -3px rgba(0,0,0,0.3);
+
+            .button {
+                display: block;
+            }
+        }
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    @include device(ipad) {
+        margin: 0 0 rem(45);
+        padding: rem(70) 0 rem(45);
+    }
+}

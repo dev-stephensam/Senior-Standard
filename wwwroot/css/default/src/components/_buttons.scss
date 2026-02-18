@@ -1,0 +1,40 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Buttons
+\***************/
+
+.button, .button_field, .btn {
+    display: inline-block;
+    border-radius: 50px;
+    border: 0;
+    padding: 10px spacing(m);
+    @include font(0, $base-font--size, weight(bold), 1, color(white));
+    background: color(secondary);
+    transition: $trans--fast;
+    text-align: center;
+    cursor: pointer;
+
+    &:hover {
+        background: darken(color(secondary), 5%);
+        color: color(white);
+    }
+
+    &-parent {
+        //margin: 0;
+    }
+
+    &-alt {
+        border: 1px solid color(secondary);
+        font-size: 14px;
+        background: color(alt-secondary);
+        color: color(secondary);
+        cursor: pointer;
+
+        &:hover {
+            background: color(secondary);
+            color: #fff;
+        }
+    }
+}

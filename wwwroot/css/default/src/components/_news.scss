@@ -1,0 +1,92 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   News
+\***************/
+
+.featured-news {
+    padding: rem(50) rem(145);
+    background: color(off-white-alt) url(/assets/graphics/webinar.svg) 50% / cover;
+
+    &__item {
+        @include responsive(display, block, laptop);
+    }
+
+    &__bg-group {
+        margin: 0 rem(70) 0 0;
+        width: 1085px;
+
+        @include device(laptop) {
+            margin: 0;
+            width: 100%;
+        }
+    }
+
+    &__bg-area, &__bg-image {
+        @include responsive(width, 100%, tablet);
+    }
+
+    &__bg-area {
+        background: color(primary);
+
+        * {
+            color: color(white);
+        }
+
+        .label {
+            color: color(primary);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(rem(32), rem(21), weight(bold), $base-font--line-height, color(white));
+        }
+
+        ul li {
+            list-style: none;
+            color: color(white) !important;
+
+            &::before {
+                background-image: url('/assets/icons/arrow-right--white.svg') !important;
+            }
+        }
+
+        .content {
+            margin: auto;
+            padding: rem(70) rem(80) rem(130) rem(45);
+
+            > div > *:last-child {
+                margin: 0;
+            }
+
+            @include responsive(padding, rem(30), tablet);
+        }
+    }
+
+    &__bg-image {
+        min-height: rem(222);
+    }
+
+    &__text {
+        flex: 1;
+        padding: rem(60) 0 rem(115);
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(spacing(xl), font(l), weight(bold), 40px, color(black));
+        }
+
+        .button {
+            background: color(primary);
+
+            &:hover {
+                background: darken(color(primary), 10%);
+            }
+        }
+
+        @include responsive(padding, rem(30) 0 0, laptop);
+    }
+
+    @media all and (max-width: 1700px) {
+        padding: rem(30);
+    }
+}

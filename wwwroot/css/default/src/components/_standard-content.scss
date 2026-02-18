@@ -1,0 +1,80 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Standard Content
+\***************/
+
+@mixin bg($bg) {
+    background-image: url('/assets/graphics/#{$bg}');
+    background-position: 50%;
+    background-size: cover;
+}
+
+.standard-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    &.border {
+        border: 1px solid color(border) !important;
+    }
+
+    &-body {
+        flex: 1;
+        max-width: 100%;
+        box-sizing: border-box;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+
+        > *:last-child {
+            margin: 0 !important;
+        }
+
+        &.margin-top {
+            margin: rem(50) 0 0;
+        }
+
+        &.padding {
+            padding: rem(50) rem(40);
+
+            @include responsive(padding, rem(30) rem(20), ipad);
+            @include responsive(padding, rem(25) rem(15), phone);
+        }
+
+        &.bg {
+            &-blue {
+                &.graphic {
+                    @include bg("event-details-form-bg.svg");
+                }
+            }
+
+            &-green {
+                &.graphic {
+                    @include bg("event-details-form-bg.svg");
+                }
+
+                .button {
+                    background-color: color(white);
+                    color: color(mask-green);
+
+                    &:hover {
+                        background: darken(color(white), 10%);
+                    }
+                }
+            }
+
+            &-grey {
+                &.graphic {
+                    @include bg("grey-striped-bg.svg");
+                }
+            }
+        }
+    }
+
+    .button-parent {
+        margin: 0;
+    }
+}

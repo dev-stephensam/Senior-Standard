@@ -1,0 +1,24 @@
+﻿@import "../../base/_variables";
+
+/*************************/
+/* ZEBRA CUSTOM SETTINGS */
+/*************************/
+
+    // Declare any custom settings below. You do not need to define values for all settings, any not set here will use the default value from "_zebra-settings.scss"
+
+    // Example custom setting
+    // This will stop Zebra from outputting the browser reset styles
+    // $zeb-enable-browser-reset: false;
+
+    $zeb-media-widths:      435, 500, 599, 768, 980, 1024, 1280;
+    $zeb-media-width-names: xxs, xs,  s,   m,   l,   xl,   xxl;
+
+    $zeb-enable-browser-reset: false;
+    $zeb-site-width: 1400;
+
+    $zeb-grid-columns: 1, 2, 3, 4, 5, 6;
+    $zeb-gutter-sizes: 16, 20, 50, 80, 100;
+
+    $zeb-spacings: 16 36;
+
+/* ZEBRA CUSTOM SETTINGS END */

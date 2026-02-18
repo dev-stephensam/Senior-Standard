@@ -1,0 +1,85 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Member Search
+\***************/
+
+.member-search {
+
+    .search-panel, .input-group, .input-group span {
+        display: flex;
+    }
+
+    .standard_content_header {
+        display: none;
+    }
+
+    .search-panel {
+        .form_field {
+            margin: 0;
+        }
+
+        label {
+            display: none;
+        }
+
+        .searchAll {
+            flex: 1;
+        }
+
+        input {
+            border: 0;
+            border-right: 1px solid #707070;
+            outline: none;
+        }
+    }
+
+    .ql_results {
+        overflow-x: auto;
+    }
+
+    table {
+
+        th, td {
+            padding: spacing(xxs) spacing(s);
+        }
+
+        th.location {
+            min-width: 500px;
+            width: 500px;
+        }
+
+        tr {
+            border-bottom: 1px solid color(primary);
+        }
+    }
+
+    &-content {
+        padding: rem(80) rem(40) rem(75);
+
+        &.intro {
+            margin: 0 0 rem(80);
+        }
+
+        &.outro {
+            margin: rem(80) 0 0;
+        }
+
+        > * {
+            display: block;
+
+            > *:last-child {
+                margin: 0;
+            }
+        }
+    }
+
+    &-listing {
+        margin: rem(-60) 0 0;
+        padding: rem(110) rem(145) rem(90);
+        background: color(off-white-alt);
+
+        @include responsive(padding, rem(90) rem(30), ipad);
+    }
+}

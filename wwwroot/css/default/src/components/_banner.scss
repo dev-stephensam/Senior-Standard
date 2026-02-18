@@ -1,0 +1,178 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Banner
+\***************/
+
+$banner-collapse: 1300px;
+
+/***************\
+   Settings
+\***************/
+
+.banner {
+    position: relative;
+    clip-path: polygon( 0% 0%, 100% 0%, 100% 89%, 58% 89%, 50% 100%, 42% 89%, 0 89% );
+    z-index: 2;
+
+    &-search {
+        .banner__content {
+            padding: 0 0 spacing(xl);
+            min-height: rem(500);
+
+            @media all and (max-width: $banner-collapse) {
+                min-height: rem(300);
+            }
+        }
+
+        &__text {
+            display: block;
+
+            @media all and (max-width: $banner-collapse) {
+                padding: 0 rem(40);
+            }
+        }
+
+        @media all and (max-width: $banner-collapse) {
+            .search-panel-master {
+                position: absolute;
+                top: calc(100% - 60px);
+                margin: 0 !important;
+            }
+        }
+    }
+
+    &::before {
+        @include position(absolute, "", calc(50% + 7rem), 0, -100%);
+        -webkit-transform: skew(65deg);
+        -ms-transform: skew(65deg);
+        transform: skew(68deg);
+    }
+
+    &::after {
+        @include position(absolute, "", -100%, 0, calc(50% + 7rem));
+        -webkit-transform: skew(-64deg);
+        -ms-transform: skew(-64deg);
+        transform: skew(-68deg);
+    }
+
+    &__image {
+        @include position(absolute, 0, 0, 0, 0);
+        transition: all .1s;
+        z-index: -1;
+
+        p {
+            margin: 0;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &::before {
+            content: "";
+            @include position(absolute, 0, 0, 0, 0);
+            background: rgba(0, 0, 0, .4);
+        }
+    }
+
+    &__content {
+        @include flex-y-center-center;
+        padding: rem(32) 0;
+        min-height: rem(500);
+        z-index: 2;
+
+        @media all and (max-width: $banner-collapse) {
+            min-height: rem(300);
+        }
+
+        @include responsive(padding-top, 0, phone);
+    }
+
+    &__text {
+        @include flex-y-center-center;
+        max-width: 950px;
+
+        .dynamic_callout_container * {
+            color: color(white);
+            text-align: center;
+
+            &:last-child {
+                margin: 0;
+            }
+        }
+
+        .dynamic_callout_container h1 {
+            @include font(spacing(s), font(xxl), weight(bold), 64px, color(white));
+
+            @include device(ipad) {
+                font-size: 24px;
+                line-height: 32px;
+            }
+        }
+
+        + .search-panel-master {
+            margin: rem(30) 0 0;
+
+            p {
+                margin: rem(30) auto 0;
+                max-width: 950px;
+                color: color(white);
+                text-align: center;
+
+                &:first-child {
+                    margin: 0 auto;
+                }
+            }
+
+            .umb-block-grid__layout-item {
+                margin: rem(30) 0 0;
+
+                &:first-child {
+                    margin: 0;
+                }
+            }
+
+            @media all and (min-width: $banner-collapse) {
+                .search-banner {
+                    min-width: 1050px;
+                }
+            }
+        }
+
+        @media all and (max-width: $banner-collapse) {
+            padding: rem(40) rem(40) 0;
+            width: 100%;
+        }
+    }
+
+    .button {
+        margin: 0 auto;
+
+        &-parent {
+            @include flex;
+        }
+    }
+
+    &__search {
+        margin-bottom: rem(15);
+    }
+    //lms
+    @media all and (max-width: $banner-collapse) {
+        clip-path: none !important;
+        overflow: initial;
+    }
+}
+
+.no-clip {
+    clip-path: none !important;
+}

@@ -1,0 +1,27 @@
+﻿@import "../helpers/_functions.scss";
+@import "../helpers/_variables";
+@import "../helpers/_mixins";
+
+/***************\
+   Sitemap
+\***************/
+
+.sitemap {
+
+    > ul > li > a, li::before {
+        display: none;
+    }
+
+    > ul > li {
+        padding: 0 !important;
+
+        > ul > li {
+            padding: 0;
+
+            > a {
+                display: block;
+                @include font(rem(30), 26px, weight(bold), 34px, color(black));
+            }
+        }
+    }
+}

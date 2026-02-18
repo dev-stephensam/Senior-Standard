@@ -1,0 +1,29 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Vertical CTA
+\***************/
+
+.vertical-cta {
+    > * {
+        margin: 30px 0 0;
+        text-align: center;
+
+        &:first-child {
+            margin: 0;
+        }
+    }
+
+    img {
+        display: block !important;
+        margin: 0 auto !important;
+        max-width: 105px;
+    }
+
+    .bg {
+        height: initial !important;
+        min-height: initial !important;
+        background: none !important;
+    }
+}

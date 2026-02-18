@@ -1,0 +1,57 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Conference Strip
+\***************/
+
+.conference-strip {
+    padding: rem(40) 0;
+    background: 50% / cover;
+
+    .container {
+        max-width: 1630px;
+    }
+
+    &-content-wrapper {
+        border-radius: rem(8);
+        padding: rem(50) rem(45) rem(65);
+        background-color: #3666AC;
+
+        @media all and (min-width: 992px) {
+            width: calc(50% - 30px);
+        }
+    }
+
+    label {
+        @include font(0, rem(24), weight(medium), 30px, #AACCFF);
+
+        + h3 {
+            margin: rem(30) 0 0;
+        }
+    }
+
+    h3 {
+        @include font(0, rem(38), weight(bold), 46px, color(white));
+    }
+
+    &-content {
+        margin: rem(40) 0 0;
+
+        > * {
+            margin: rem(40) 0 0;
+
+            &:first-child {
+                margin: 0;
+            }
+        }
+
+        p {
+            @include font(0, rem(16), weight(regular), 30px, color(white));
+        }
+    }
+
+    @media all and (min-width: 1200px) {
+        padding: rem(95) 0;
+    }
+}

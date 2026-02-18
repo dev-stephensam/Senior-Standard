@@ -1,0 +1,86 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Webinar
+\***************/
+
+.featured-webinar {
+    padding: rem(50) rem(145);
+    background: color(off-white-alt) url(/assets/graphics/webinar.svg) 50% / cover;
+
+    &__item {
+        @include responsive(display, block, laptop);
+    }
+
+    &__bg-group {
+        width: 1085px;
+
+        @include responsive(width, 100%, laptop);
+    }
+
+    &__bg-area, &__bg-image {
+        @include responsive(width, 100%, tablet);
+    }
+
+    &__bg-area {
+        background: color(secondary);
+
+        * {
+            color: color(white);
+        }
+
+        .label {
+            color: color(secondary);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(rem(32), rem(21), weight(bold), $base-font--line-height, color(white));
+        }
+
+        ul li {
+            list-style: none;
+            color: color(white) !important;
+
+            &::before {
+                background-image: url('/assets/icons/arrow-right--white.svg') !important;
+            }
+        }
+
+        .content {
+            margin: auto;
+            padding: rem(70) rem(80) rem(130) rem(45);
+
+            > div > *:last-child {
+                margin: 0;
+            }
+
+            @include responsive(padding, rem(30), tablet);
+        }
+
+        .button {
+            background: color(white);
+            color: color(secondary);
+        }
+    }
+
+    &__bg-image {
+        min-height: rem(222);
+    }
+
+    &__text {
+        flex: 1;
+        padding: rem(60);
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(spacing(xl), font(l), weight(bold), 40px, color(black));
+        }
+
+        @include responsive(padding, rem(45) rem(45) 0, laptop);
+        @include responsive(padding, rem(30) rem(30) 0, tablet);
+    }
+
+    @media all and (max-width: 1700px) {
+        padding: rem(30);
+    }
+}

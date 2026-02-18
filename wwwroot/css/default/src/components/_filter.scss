@@ -1,0 +1,12 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Filter
+\***************/
+
+.filter {
+    &-wrapper {
+        background: color(primary2);
+    }
+}

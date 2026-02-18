@@ -1,0 +1,52 @@
+﻿@import "../helpers/_functions.scss";
+@import "../helpers/_variables";
+@import "../helpers/_mixins";
+
+/***************\
+   Typography
+\***************/
+
+h1 {
+    @include font(spacing(xl), font(l), weight(bold), 40px, color(black));
+}
+
+h2 {
+    @include font(rem(30), 26px, weight(bold), 34px, color(black));
+}
+
+h3 {
+    @include font(spacing(xl), 21px, weight(bold), 28px, color(black));
+}
+
+h4 {
+    @include font(spacing(xl), 18px, weight(bold), 24px, color(black));
+}
+
+h5 {
+    @include font(spacing(xl), font(xs), weight(bold), 19px, color(black));
+}
+
+h6 {
+    @include font(spacing(xl),12px, weight(regular), 12px, color(black));
+}
+
+p {
+    @include font(rem(30), $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+}
+
+a {
+    @include font(0, inherit, inherit, $base-font--line-height, color(secondary));
+    transition: $trans--fast;
+
+    &:hover {
+        color: color(primary);
+    }
+}
+
+li {
+    @include font(spacing(m), $base-font--size, $base-font--line-height, 24px, color(black));
+}
+
+label {
+    @include font(0, font(xs), 18px, 24px, color(black));
+}

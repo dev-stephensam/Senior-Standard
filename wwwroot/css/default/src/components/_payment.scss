@@ -1,0 +1,19 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Payment
+\***************/
+
+#payForm {
+    border-radius: 0.25rem;
+    padding: rem(40);
+    background: color(primary);
+
+    h5 {
+        border-bottom: 1px solid color(white);
+        margin: 0 0 rem(15);
+        padding: 0 0 rem(18);
+        color: color(white);
+    }
+}

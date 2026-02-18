@@ -1,0 +1,17 @@
+﻿@import "_variables.scss";
+
+/***************\
+   Class Backgrounds
+\***************/
+
+.grey-striped-background {
+    background: color(off-white) url(/assets/graphics/grey-striped-bg.svg) no-repeat;
+}
+
+.grey-striped-background-alt {
+    background: color(off-white) url(/assets/graphics/grey-striped-alt-bg.svg) no-repeat;
+}
+
+.grey-stripe-elbow-background {
+    background: color(off-white) url(/assets/graphics/grey-stripe-elbow-bg.svg) 50% / cover;
+}

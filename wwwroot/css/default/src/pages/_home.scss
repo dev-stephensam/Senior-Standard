@@ -1,0 +1,386 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Home
+\***************/
+
+.home {
+
+    .banner__text {
+        display: block !important;
+    }
+
+    .intro {
+        margin: rem(-55) 0 0;
+        padding: rem(125) rem(30) rem(90);
+        background: url(/assets/graphics/home-intro-mask-bg.svg);
+        @include mask-bg;
+
+        > div {
+            margin: 0 auto;
+            max-width: 1448px;
+            text-align: center;
+
+            > *:last-child {
+                margin: 0;
+            }
+
+            @media all and (max-width: 1300px) {
+                width: 100%;
+            }
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(rem(48), rem(36), weight(bold), 46px, color(black));
+
+            @media all and (max-width: 1300px) {
+                @include font(rem(30), 26px, weight(bold), 34px, color(black));
+            }
+        }
+
+        p {
+            @include font(rem(38), rem(21), weight(medium), 36px, color(grey-200));
+
+            @media all and (max-width: 1300px) {
+                @include font(rem(30), $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+            }
+        }
+
+        @media all and (max-width: 1300px) {
+            display: block;
+            margin: 0;
+            padding: rem(250) rem(30) spacing(l);
+        }
+    }
+
+    .guide {
+        margin: 0;
+        padding: rem(110) 0 0;
+
+        .nav-tabs {
+            z-index: 1;
+        }
+
+        .tab-content {
+            z-index: 0;
+        }
+
+        @include responsive(padding, rem(30) 0 0, ipad);
+    }
+
+    .areas {
+        padding: rem(70) rem(160) rem(50);
+        background: url(/assets/banner/mask-group5.svg);
+        @include mask-bg;
+        background-color: color(off-white);
+
+        &__card {
+            position: relative;
+            width: 33.3%;
+
+            .inner {
+                padding: rem(60) rem(50) rem(75);
+
+                @include device(tablet) {
+                    padding: rem(30);
+                }
+            }
+
+            &:nth-of-type(1) {
+                z-index: 3;
+            }
+
+            &:nth-of-type(2) {
+                z-index: 2;
+
+                @include device(tablet) {
+                    margin: -140px auto 0;
+
+                    .inner {
+                        padding-top: 170px;
+                    }
+                }
+            }
+
+            &:nth-of-type(3) {
+                z-index: 1;
+
+                @media all and (max-width: 1200px) {
+                    margin: -140px auto 0;
+
+                    .inner {
+                        padding-top: 170px;
+                    }
+                }
+            }
+
+            @media all and (max-width: 1200px) {
+                margin: 0 auto;
+                width: 50%;
+            }
+
+            @include responsive(width, 100%, tablet);
+        }
+
+        .dynamic_callout_container > * {
+            text-align: center;
+        }
+
+        h3 {
+            margin: 0 0 35px;
+        }
+
+        p:last-of-type {
+            margin: rem(75) 0 0;
+        }
+
+        img {
+            @include image-size(rem(107), rem(107));
+
+            @include responsive(margin, 0 0 spacing(m), phone);
+        }
+
+        @include device(laptop) {
+            padding: rem(60) rem(30) rem(40);
+        }
+    }
+
+    .news, .training {
+        .module-item {
+            border-bottom: 1px solid #CECECE;
+            margin: 0 0 rem(15);
+            padding: 0 0 rem(15);
+            width: 100%;
+
+            &-body {
+                @include flex;
+                padding: 0 !important;
+                background: none;
+            }
+
+            &-cat {
+                margin: 0 rem(25) 0 0;
+            }
+
+            &-title {
+                margin: 0 0 rem(15);
+            }
+        }
+
+        &__listings, &__listing {
+
+            .module-item {
+                p {
+                    display: none;
+                }
+
+                p.module-item-date {
+                    display: block;
+                    margin: 0 !important;
+                    line-height: 1;
+                }
+            }
+        }
+
+        .details img {
+            display: block !important;
+        }
+
+        .search-panel .button {
+            @include font(0, 18px, weight(bold), 1, color(white));
+        }
+
+        .buttons {
+            display: inline-flex;
+            margin: rem(20) 0 0;
+
+            .button {
+                margin: 0 rem(25) 0 0;
+
+                &:last-of-type {
+                    margin: 0;
+                }
+
+                @include device(laptop) {
+                    margin: 0 0 rem(25);
+                    width: 100%;
+                }
+            }
+
+            @include responsive(display, block, laptop);
+        }
+    }
+
+    .training__listings {
+        padding: rem(55) rem(40) 0;
+
+        .label {
+            margin: 0 0 rem(30);
+        }
+
+        .module-item-body {
+            flex-direction: row;
+        }
+
+        .button {
+            display: none;
+            margin: spacing(xxs) 0 0;
+            width: fit-content;
+
+            &-training {
+                display: block !important;
+            }
+        }
+    }
+
+    .news {
+        display: flex;
+        margin: rem(50) 0 0;
+        background: url(/assets/banner/mask-bg-3.svg) bottom / cover no-repeat;
+
+        &__listing {
+            padding: rem(55) rem(40) rem(55) rem(160);
+            background-color: rgba(235, 233, 233, 0.6);
+
+            .label {
+                @include font(rem(70), font(l), weight(bold), 40px, color(black));
+            }
+
+            img {
+                @include image-size(rem(131), auto);
+            }
+
+            .item {
+                border-bottom: 1px solid color(grey-100);
+                padding: rem(43) 0 1rem 0;
+                display: flex;
+
+                &:nth-of-type(1) {
+                    padding-top: 0;
+                }
+            }
+
+            .button-group {
+                margin-top: rem(57);
+
+                button:nth-of-type(2) {
+                    margin-left: rem(14);
+                }
+            }
+
+            @include responsive(padding, rem(116) rem(30), laptop);
+            @include responsive(display, none, ipad);
+        }
+
+        .module-item {
+            width: 100% !important;
+
+            &-inner {
+                @include flex;
+                flex-direction: row;
+            }
+
+            &-head {
+                margin: 0 rem(35) 0 0;
+            }
+
+            &-bgimage {
+                display: none !important;
+                width: 155px;
+                min-height: 100px;
+            }
+
+            &-image {
+                display: block !important;
+                width: 155px !important;
+            }
+
+            &-body {
+                flex: 1;
+            }
+        }
+
+        &__overview {
+            display: flex;
+            flex-direction: column;
+
+            img {
+                @include image-size(100%, auto);
+                object-fit: cover;
+            }
+
+            .mask {
+                flex: 1;
+                padding: rem(55) rem(40);
+                background: rgba(77, 128, 201, 0.9);
+            }
+
+            .module-item {
+                &-head, &-abstract {
+                    display: none;
+                }
+
+                &-date {
+                    display: block !important;
+                    margin: 0;
+                }
+            }
+
+            @include responsive(width, 100%, ipad);
+        }
+
+        @include responsive(margin, 0, ipad);
+    }
+
+    .events {
+        padding: rem(50) rem(160) rem(45);
+        background: color(white);
+
+        .callout {
+            &_intro, &_outro {
+                display: none;
+            }
+        }
+
+        .module-callout, .module-item {
+            margin: 0;
+        }
+
+        .module-callout {
+            margin: 0 rem(-16.5) !important;
+
+            @include device(tablet) {
+                display: block;
+                margin: 0 !important;
+            }
+        }
+
+        .module-item {
+            padding-bottom: 0;
+            height: initial;
+
+            @media all and (max-width: 1200px) {
+                padding-bottom: rem(50);
+            }
+
+            @include device(tablet) {
+                margin: 0 0 rem(45);
+                padding: 0;
+                width: 100%;
+
+                &:last-of-type {
+                    margin: 0;
+                }
+            }
+
+            @include responsive(width, 100%, tablet);
+        }
+
+        .button {
+            margin: rem(55) 0 0;
+        }
+
+        @include responsive(padding, rem(60) rem(30), ipad);
+    }
+}

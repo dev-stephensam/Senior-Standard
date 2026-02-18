@@ -1,0 +1,137 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Reslib
+\***************/
+
+//listing
+.resources {
+
+    .search-panel, .input-group, .input-group span {
+        display: flex;
+    }
+
+    .search-panel .input-group span select {
+        flex: 1;
+        border: 0;
+        outline: none;
+    }
+
+    .featured .module-callout .module-item-body {
+        background: none;
+    }
+
+    .intro {
+        margin: 0 0 rem(80);
+
+        > * {
+            display: block;
+
+            > *:last-child {
+                margin: 0;
+            }
+        }
+    }
+
+    .module-item {
+        border: 0;
+        margin: 0 0 rem(50);
+        padding: 0 rem(16.5) rem(50);
+        height: min-content;
+
+        &s {
+            margin: 0 rem(-16.5);
+
+            @include responsive(margin, 0, phone)
+        }
+
+        &-content {
+
+            p:not(.module-item-date) {
+                display: none;
+            }
+        }
+
+        &:nth-child(5n)::before {
+            height: 1px;
+            content: '';
+            @include position(absolute, '', 0, '', 0);
+            background: color(border);
+            margin-top: rem(-50);
+        }
+
+        @include device(phone) {
+            border: 0;
+            padding: 0;
+        }
+    }
+}
+
+//detail
+.resources .module-detail {
+    margin-top: rem(-60);
+    padding: rem(110) 0;
+    background: color(off-white-alt) url(/assets/graphics/grey-striped-bg.svg) 50% / cover;
+
+    @include device(ipad) {
+        margin: 0;
+        padding: rem(110) rem(30) rem(30);
+    }
+}
+
+.resources-detail {
+
+    .detail {
+        position: relative;
+
+        .top {
+            margin: 0 0 rem(33);
+        }
+
+        &-date {
+            @include font(0, font(xs), weight(regular), 1, color(grey-200));
+        }
+
+        .content {
+            max-width: 960px;
+            margin: auto;
+
+            img {
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            > p:last-of-type {
+                margin: 0;
+            }
+        }
+    }
+
+    .reslib-detail-monetisation {
+        border-top: 1px solid color(border);
+    }
+
+    .reslib-detail-access {
+
+        img {
+            width: 110px;
+
+            @include device(tablet) {
+                margin-left: 0 !important;
+                width: 50px;
+            }
+        }
+
+        @include device(tablet) {
+            margin: 0 0 rem(30);
+        }
+    }
+}
+
+//callout
+.callout--resources {
+    > .label {
+        @include font(rem(70), font(l), weight(bold), 40px, color(black));
+    }
+}

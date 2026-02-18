@@ -1,0 +1,265 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Training
+\***************/
+
+.events--training {
+
+    .module-detail {
+        background: color(off-white-alt);
+
+        .main-content {
+            @include responsive(padding, 0, ipad);
+        }
+
+        &-description {
+
+            .accordion-header {
+                background: color(primary);
+                color: color(white);
+
+                &::after {
+                    background-image: url('/assets/icons/chevron-nav--white.svg');
+                }
+            }
+
+            table {
+                margin: 0 0 rem(30);
+                width: 100%;
+
+                thead {
+                    background: color(primary);
+                    color: color(white);
+
+                    th {
+                        padding: spacing(xs) spacing(xxs);
+                    }
+
+                    @include responsive(display, none, tablet);
+                }
+
+                tr {
+                    @include device(tablet) {
+                        display: block;
+                        margin: 0 0 spacing(xxs);
+                        height: initial !important;
+                    }
+                }
+
+                td {
+                    padding: spacing(xxs);
+
+                    @include device(tablet) {
+                        display: block;
+                        border-bottom: 1px solid color(border);
+                        width: 100% !important;
+                        height: initial !important;
+                    }
+                }
+
+                img {
+                    display: block;
+                    margin: 0 auto;
+                }
+
+                &.no_border {
+                    border: 0;
+                }
+
+                @include device(tablet) {
+                    border: 0;
+                    height: 100%;
+                }
+            }
+        }
+
+        .section {
+            margin: 0 0 spacing(s);
+            padding: spacing(l) rem(40);
+
+            > *:last-child {
+                margin: 0;
+            }
+
+            &-white {
+                background: color(white);
+            }
+
+            &-blue, &-green {
+                * {
+                    color: color(white);
+                }
+
+                table {
+                    border-color: color(white);
+                }
+
+                li {
+                    color: color(white) !important;
+
+                    &::before {
+                        background: color(white) !important;
+                    }
+                }
+
+                .accordion-header {
+                    background: color(white);
+
+                    &::after {
+                        background: url(/assets/icons/chevron-nav.svg) 50% / contain;
+                    }
+                }
+
+                .button {
+                    background: color(white);
+                }
+            }
+
+            &-blue {
+                background: color(primary) url('/assets/graphics/event-details-form-bg.svg') 50% / cover;
+
+                .accordion-header, .button {
+                    color: color(primary);
+                }
+            }
+
+            &-green {
+                background: color(mask-green) url('/assets/graphics/event-details-form-bg.svg') 50% / cover;
+
+                .accordion-header, .button {
+                    color: color(mask-green);
+                }
+            }
+
+            &-grey {
+                border: 1px solid color(border);
+                background: color(off-white-alt) url('/assets/graphics/grey-striped-bg.svg') 50% / cover;
+
+                .accordion-header {
+                    color: color(off-white-alt);
+                }
+            }
+
+            @include responsive(padding, rem(30), phone);
+        }
+
+        .block {
+            border-bottom: 1px solid color(border);
+            margin: 0 0 rem(30);
+            padding: 0 0 rem(30);
+
+            > *:last-child {
+                margin: 0;
+            }
+        }
+
+        .countdown {
+            margin: 0 0 rem(30);
+        }
+
+        &-summary {
+
+            h5 {
+                border-bottom: 1px solid color(border);
+                padding: 0 0 rem(30);
+                @include font(rem(40), 21px, weight(bold), 1, color(black));
+            }
+
+            h3 {
+                border: 0 !important;
+                margin: 0 0 rem(21) !important;
+                padding: 0 !important;
+                font-size: font(l);
+            }
+
+            p {
+                margin: 0 0 rem(30);
+            }
+
+            strong {
+                color: color(black);
+            }
+
+            .button {
+                display: block;
+            }
+
+            > *:last-child {
+                border: 0;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    }
+
+    .search-panel {
+        display: flex;
+
+        .form_field {
+            margin: 0;
+        }
+
+        label {
+            display: none;
+        }
+
+        .searchAll {
+            flex: 1;
+        }
+
+        input {
+            border: 0;
+            border-right: 1px solid #707070;
+            outline: none;
+        }
+    }
+
+    .module-listings {
+        margin: rem(-60) 0 0;
+        padding-top: rem(110);
+    }
+}
+
+.training-booking-form {
+
+    .wizard {
+        padding: spacing(l) spacing(l) spacing(xl);
+    }
+
+    .accordion-header {
+        cursor: pointer;
+        transition: $trans--normal;
+
+        &:last-of-type {
+            margin: 0 !important;
+        }
+
+        &.accordion--open, &:hover {
+            background: color(primary) !important;
+
+            strong {
+                color: color(white) !important;
+            }
+
+            &::after {
+                background: url(/assets/icons/chevron-nav--white.svg) 50% / cover;
+            }
+        }
+    }
+
+    .accordion-content {
+        label {
+            @include font(rem(8), font(s), weight(regular), 24px, color(brown3));
+        }
+
+        input {
+            width: initial;
+        }
+
+        > *:last-child {
+            margin: 0;
+        }
+    }
+}

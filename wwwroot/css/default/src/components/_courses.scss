@@ -1,0 +1,63 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Courses
+\***************/
+
+@mixin course($color, $bg) {
+    background: $color url(#{$bg}) 50% / cover;
+
+    &:hover {
+        background-color: darken($color, 5%);
+    }
+}
+
+/***************\
+   Settings
+\***************/
+
+.courses {
+    margin: rem(-12);
+
+    .course {
+        padding: rem(12);
+        flex: initial;
+        width: 100%;
+
+        a {
+            padding: rem(45) rem(35);
+
+            &.bg {
+
+                &-light-blue, &-blue, &-green, &-grey {
+                    @include font(0, 26px, weight(bold), 1, color(white));
+                }
+
+                &-light-blue {
+                    @include course(color(primary3), '/assets/graphics/course-bg-3.svg')
+                }
+
+                &-blue {
+                    @include course(color(primary4), '/assets/graphics/course-bg-2.svg')
+                }
+
+                &-green {
+                    @include course(color(secondary), '/assets/graphics/course-bg-4.svg')
+                }
+
+                &-grey {
+                    @include course(#a6a6a6, '/assets/graphics/course-bg-3.svg')
+                }
+            }
+        }
+
+        @media all and (min-width: 576px) {
+            width: 50%;
+        }
+
+        @media all and (min-width: 1400px) {
+            width: 25%;
+        }
+    }
+}

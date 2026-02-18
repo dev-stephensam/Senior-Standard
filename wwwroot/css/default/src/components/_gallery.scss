@@ -1,0 +1,33 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Gallery
+\***************/
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+
+    img {
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    @media all and (min-width: 576px) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    @media all and (min-width: 768px) {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    @media all and (min-width: 1024px) {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    @media all and (min-width: 1400px) {
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    }
+}

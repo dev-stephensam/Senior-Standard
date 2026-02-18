@@ -1,0 +1,152 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Adv Search
+\***************/
+
+.adv-search {
+    padding: rem(110) 0 rem(110) rem(60);
+    background: color(off-white);
+
+    &__detail {
+        flex: 1;
+    }
+
+    .search-page-sorting .btn {
+        border: 1px solid color(secondary);
+        background: transparent;
+        color: color(secondary);
+
+        &.search-page-sorting-selected {
+            background: color(secondary);
+            color: color(white);
+        }
+
+        @include device(phone) {
+            margin: 0 0 spacing(xxs) !important;
+
+            &:last-of-type {
+                margin: 0 !important;
+            }
+        }
+    }
+
+    .item {
+        margin: 0 0 rem(20);
+        padding: rem(25);
+
+        &-head {
+            margin: 0 0 rem(25);
+        }
+
+        &-title {
+            @include font(rem(8), rem(18), weight(bold), 42px, color(primary2));
+        }
+
+        &-date {
+            @include font(0, font(xs), weight(bold), 1, color(grey-200));
+        }
+
+        &-type {
+            @include font(rem(25), 12px, weight(bold), 1, color(primary));
+        }
+
+        &-summary {
+            @include font(0, $base-font--size, weight(regular), 30px, color(grey-200));
+        }
+
+        .button {
+            @media all and (max-width: 992px) {
+                margin: rem(30) 0 0;
+            }
+        }
+
+        &:last-of-type {
+            margin: 0;
+        }
+    }
+
+    &__form {
+        margin: 0 0 0 rem(60);
+        width: 625px;
+
+        .form {
+            padding: rem(40);
+            background: url(/assets/graphics/search-result-form.svg);
+            @include mask-blue;
+
+            @include responsive(padding, rem(30), ipad);
+        }
+
+        input:not(input[type=button]), textarea, select {
+            border: none;
+            margin: 0 0 rem(20);
+            padding: rem(10);
+            width: 100%;
+            background: color(white);
+        }
+
+        .body {
+            padding: rem(75) rem(160) rem(60) rem(75);
+
+            @include device(phone) {
+                padding: rem(30);
+            }
+        }
+
+        @include device(laptop) {
+            margin: 0 0 0 rem(30);
+        }
+
+        @include device(ipad) {
+            margin: 0 0 rem(30);
+            width: 100%;
+        }
+    }
+
+    .search-filter {
+        &-head {
+            border-bottom: 1px solid color(border);
+            margin: 0 0 spacing(s);
+            padding: 0 0 spacing(xs);
+
+            h5 {
+                @include font(0, rem(24), weight(bold), 1, color(primary));
+            }
+
+            a {
+                @include font(0, font(xs), weight(bold), 1, color(grey-200));
+                cursor: pointer;
+
+                &:hover {
+                    color: darken(color(grey-200), 10%);
+                }
+            }
+        }
+
+        &-body li {
+            margin: 0 0 rem(25);
+
+            p, span {
+                @include font(0, $base-font--size, weight(regular), 1, color(black));
+            }
+
+            p {
+                text-transform: capitalize;
+            }
+
+            &:last-of-type {
+                margin: 0;
+            }
+        }
+    }
+
+    @include device(laptop) {
+        padding: rem(110) 0 rem(60) rem(30);
+    }
+
+    @media all and (max-width: 1200px) {
+        padding: rem(110) rem(30) rem(30);
+    }
+}

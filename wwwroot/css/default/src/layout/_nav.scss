@@ -1,0 +1,386 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Nav
+\***************/
+
+$nav-width: 365px;
+$nav-collapse: 1400px;
+$box-shadow: inset 0 13px 5px -8px rgba(0,0,0,0.15);
+
+.header .nav {
+    transition: $trans--normal;
+
+    &__children {
+        display: block;
+        position: absolute;
+        top: -10000%;
+        left: 0;
+        width: $nav-width;
+        transition: all 2s ease-out;
+
+        &--lvl1 {
+            z-index: -1;
+
+            &::before, &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+
+                @media all and (max-width: $nav-collapse) {
+                    display: none;
+                }
+            }
+
+            &.nav__children--parent {
+                &::after {
+                    right: (-$nav-width);
+                    width: $nav-width;
+                    background: color(off-white);
+                    z-index: -2;
+                    box-shadow: $box-shadow;
+                }
+            }
+
+            @media all and (max-width: $nav-collapse) {
+                background: color(off-white);
+            }
+        }
+
+        &--lvl2 {
+            display: none;
+            top: 0;
+            right: 0;
+            left: initial;
+            background: color(off-white);
+            z-index: -1;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: (-$nav-width);
+                width: $nav-width;
+                background: color(white);
+            }
+
+            @media all and (max-width: $nav-collapse) {
+                box-shadow: none;
+            }
+        }
+
+        .nav__item--parent:first-of-type .nav__children {
+            box-shadow: $box-shadow;
+
+            @media all and (max-width: $nav-collapse) {
+                box-shadow: none;
+            }
+        }
+
+        @media all and (max-width: $nav-collapse) {
+            display: none !important;
+            position: initial;
+            width: 100%;
+            height: 100% !important;
+        }
+    }
+
+    &__folder {
+        margin: 0;
+
+        &-title {
+            display: none;
+        }
+
+        > ul {
+            display: block;
+        }
+    }
+
+    &__item {
+        position: relative;
+        margin: 0;
+        font-size: font(18);
+        line-height: 1;
+        transition: $trans--fast;
+
+        a {
+            line-height: 1;
+            transition: $trans--fast;
+
+            @media all and (max-width: $nav-collapse) {
+                display: inline-block;
+                padding: rem(14) rem(30) rem(14) rem(22);
+            }
+        }
+
+        &--lvl1 {
+            position: relative;
+            margin: 0 0 0 rem(40);
+            padding: 0 0 rem(17);
+
+            &::before, &::after {
+                content: "";
+                position: absolute;
+                height: 15px;
+                background: color(white);
+            }
+
+            &::before {
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 1;
+            }
+
+            &::after {
+                bottom: -7.5px;
+                left: 50%;
+                width: 15px;
+                transform: translateX(-50%) rotate(45deg);
+                box-shadow: 0 0px 2px 2px rgba(0,0,0,0.15);
+                opacity: 0;
+            }
+
+            &:first-of-type {
+                margin: 0;
+            }
+
+            &:hover {
+
+                > .nav__children {
+                    top: 100%;
+                    transition: all 0.5s ease-in;
+                }
+
+                &::after {
+                    opacity: 1;
+                }
+            }
+
+            @media all and (max-width: $nav-collapse) {
+                border-bottom: 1px solid color(border);
+                margin: 0;
+                padding: 0;
+
+                &::before, &::after {
+                    display: none;
+                }
+            }
+        }
+
+        &--lvl2, &--lvl3 {
+
+            &:first-of-type {
+                padding-top: 30px;
+                box-shadow: $box-shadow;
+            }
+
+            &:last-of-type {
+                padding-bottom: 30px;
+            }
+
+            a {
+                font-size: font(xs);
+                padding: 14px 13px 14px 25px;
+
+                @media all and (max-width: $nav-collapse) {
+                    @include font(0, font(xs), weight(bold), 1, color(black));
+                }
+            }
+        }
+
+        &--lvl2 {
+            background: color(white);
+
+            &:hover {
+
+                > a {
+                    background: color(off-white);
+                }
+
+                > .nav__children {
+                    display: block;
+                    right: (-$nav-width);
+                    min-height: 100%;
+                }
+            }
+
+            @media all and (min-width: $nav-collapse) {
+                position: initial;
+            }
+
+            @media all and (max-width: $nav-collapse) {
+                padding: 0 !important;
+                background: none;
+                box-shadow: none;
+            }
+        }
+
+        &--lvl3 {
+            &:hover a {
+                background: darken(color(off-white), 10%);
+
+                @media all and (max-width: $nav-collapse) {
+                    background: transparent;
+                }
+            }
+
+            @media all and (max-width: $nav-collapse) {
+                padding: 0 !important;
+
+                a {
+                    font-weight: weight(regular);
+                    color: color(grey-200);
+                }
+            }
+        }
+
+        &--edge {
+
+            .nav__children {
+                left: initial;
+                right: 0;
+            }
+
+            .nav__children--parent {
+                left: initial;
+                right: $nav-width;
+            }
+        }
+
+        &--parent {
+
+            &.nav__item--lvl2 {
+                > a {
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        top: 50%;
+                        right: 13px;
+                        transform: translateY(-50%);
+                        width: 11px;
+                        height: 7px;
+                        background-image: url('/assets/icons/chevron-nav.svg');
+                        background-size: 11px 7px;
+
+                        @media all and (max-width: $nav-collapse) {
+                            display: none;
+                        }
+                    }
+
+                    @media all and (max-width: $nav-collapse) {
+                        background: none;
+                    }
+                }
+
+                &:hover > a::after {
+                    background-image: url('/assets/icons/chevron-nav--active.svg');
+                }
+            }
+
+            &.active > .nav__children {
+                display: block !important;
+            }
+
+            @media all and (max-width: $nav-collapse) {
+
+                .nav__expand {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    transform: rotate(90deg);
+                    width: 44px;
+                    height: 44px;
+                    background: url(/assets/icons/chevron-nav.svg) 50% / 7px 11px no-repeat;
+                }
+
+                &.active > .nav__expand {
+                    transform: rotate(-90deg);
+                }
+            }
+        }
+
+        &--selected.nav__item--lvl1 > a {
+            position: relative;
+
+            &::before,
+            &::after {
+                content: '';
+                height: 3px;
+                z-index: 1;
+
+                @media all and (max-width: $nav-collapse) {
+                    width: 3px;
+                    height: auto;
+                }
+            }
+
+            &::before {
+                background: color(secondary);
+                @include position(absolute, '', 0, -15px, 0);
+
+                @media all and (max-width: $nav-collapse) {
+                    @include position(absolute, 0, '', 0, 0);
+                }
+            }
+
+            &::after {
+                background: color(primary);
+                @include position(absolute, '', 0, -10px, 0);
+
+                @media all and (max-width: $nav-collapse) {
+                    @include position(absolute, 0, '', 0, 5px);
+                }
+            }
+        }
+    }
+
+    &__button {
+        margin: 17px 22px 0 !important;
+
+        .button {
+            display: block;
+        }
+    }
+
+    @media all and (max-width: $nav-collapse) {
+        display: block;
+        position: fixed;
+        top: 65px;
+        right: calc(-100% - 100px);
+        padding: rem(20) 0;
+        height: 100vh;
+        width: calc(100% - 65px);
+        background: color(white);
+        box-shadow: inset 0 13px 5px -9px rgba(0,0,0,0.15);
+        overflow-y: scroll;
+
+        &.active {
+            right: 0;
+        }
+    }
+}
+
+.search__item {
+    margin: 0 0 0 rem(40);
+    padding: 0 0 rem(17);
+    line-height: 1;
+
+    &::before, &::after {
+        display: none;
+    }
+
+    img {
+        margin: 0 !important;
+        @include image-size(rem(17), rem(17));
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,113 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/**************\
+    Settings        
+\**************/
+$social-icon--spacing: 0 35px 0 0;
+$social-icon--size: spacing(s);
+$social-popup--color: color(primary2);
+
+/************\
+    Social
+\************/
+.share-links {
+
+    .material-icons {
+        font-size: $social-icon--size;
+        color: color(primary2);
+        cursor: pointer;
+    }
+
+    &__icon {
+        display: inline-block;
+        margin: $social-icon--spacing;
+
+        img {
+            margin: 0 !important;
+        }
+
+        &--social {
+            position: relative;
+        }
+    }
+
+    &__social {
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        max-width: 0;
+        margin: 0;
+        white-space: nowrap;
+        transform: translateY(-50%);
+        transition: $trans--normal;
+        overflow: hidden;
+
+        &--open {
+            max-width: 250px;
+        }
+
+        .ctl_share_link {
+            position: relative;
+            padding: 5px 0 5px 20px;
+            margin: 0 0 0 17px;
+            background-color: $social-popup--color;
+
+            &:after {
+                right: 100%;
+                top: 50%;
+                border: solid transparent;
+                content: " ";
+                height: 0;
+                width: 0;
+                position: absolute;
+                pointer-events: none;
+                border-color: rgba(136, 183, 213, 0);
+                border-right-color: $social-popup--color;
+                border-width: 17px;
+                margin-top: -17px;
+            }
+        }
+
+        a {
+            color: #fff;
+        }
+
+        span {
+            display: none;
+        }
+
+        .share_link {
+            display: inline-block;
+            margin: $social-icon--spacing;
+
+            &:before {
+                content: "";
+                display: inline-block;
+                width: $social-icon--size;
+                height: $social-icon--size;
+                background-size: cover;
+            }
+
+            &.facebook::before {
+                background-image: url(/assets/icons/share/facebook.svg);
+            }
+
+            &.twitter::before {
+                background-image: url(/assets/icons/share/twitter.svg);
+            }
+
+            &.googleplus::before {
+                background-image: url(/assets/icons/share/google-plus.svg);
+            }
+
+            &.linkedin::before {
+                background-image: url(/assets/icons/share/linkedin.svg);
+            }
+
+            &.share_plaintext_toggle {
+                display: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,615 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Application
+\***************/
+
+.application-intro .application-form-register div > *:last-child {
+    margin: 0;
+}
+
+.application-form-register {
+    margin: 0 auto;
+    padding: 0 0 spacing(l);
+    width: 100%;
+    max-width: 906px;
+
+    .message {
+        &-error {
+            background: lighten(#dc3545, 10%);
+        }
+
+        &-success {
+            background: lighten(color(secondary), 5%);
+        }
+    }
+}
+
+.wizard {
+    margin-top: rem(-60);
+    padding: rem(110) rem(160);
+    background: color(off-white);
+
+    > .row {
+        @include responsive(display, block, ipad);
+    }
+
+    .error-group {
+        border-bottom: 1px solid color(border);
+    }
+
+    input, select, textarea {
+        border: 1px solid #aaaaaa;
+        padding: 10px;
+        width: 100%;
+        font-size: 17px;
+
+        &.invalid {
+            background-color: #ffdddd;
+        }
+
+        &:disabled {
+            background-color: color(brown7);
+        }
+    }
+
+    select {
+        max-height: 44px;
+    }
+
+    textarea {
+        min-height: 150px;
+    }
+
+    &__type {
+        margin: 0 0 rem(85);
+
+        hr {
+            margin: 0;
+        }
+
+        img {
+            margin: rem(-35) 0 0;
+            width: 103px;
+
+            @include responsive(display, none, tablet);
+        }
+
+        @include responsive(margin, 0 0 rem(40), tablet);
+    }
+
+    &__steps {
+        width: 24%;
+
+        .step {
+            padding: rem(20) rem(16);
+            background: color(white);
+            margin-bottom: rem(4);
+            position: relative;
+            display: flex;
+            cursor: pointer;
+            align-items: center;
+
+            p {
+                margin-bottom: 0;
+                color: color(_black);
+            }
+
+            img {
+                @include image-size(rem(10), rem(7));
+            }
+
+            &.landing {
+                background: color(secondary);
+
+                span {
+                    background: none;
+                }
+
+                img {
+                    width: 27px !important;
+                    height: 27px !important;
+                    transform: rotate(-90deg);
+                }
+
+                p {
+                    color: color(white);
+                }
+            }
+
+            &.active,
+            &.completed {
+                p {
+                    color: color(white);
+                }
+
+                .counter {
+                    color: color(primary3);
+                    background: color(white);
+                }
+            }
+
+            &.active {
+                background: color(primary3);
+            }
+
+            &.completed {
+                background: color(primary);
+            }
+        }
+
+        .counter {
+            @include image-size(rem(27), rem(27));
+            @include flex-y-center-center;
+            border-radius: 50%;
+            color: color(white);
+            background: color(primary3);
+            font-weight: bold;
+            margin-right: rem(8);
+            font-size: 16px;
+        }
+
+        @include device(ipad) {
+            margin: 0 0 spacing(m);
+            width: 100%;
+        }
+    }
+
+    &__content {
+        width: 70%;
+
+        hr {
+            border-top: 1px solid color(border);
+        }
+
+        .top {
+            font-weight: bold;
+            color: color(_black);
+
+            h1 {
+                font-size: 30px;
+                margin: 0;
+
+                @include responsive(margin, 0 0 rem(xxs), tablet);
+            }
+
+            span {
+                font-size: 16px;
+            }
+
+            @include responsive(display, block, tablet);
+        }
+
+        @include responsive(width, 100%, ipad);
+    }
+
+    &__categories {
+
+        .item {
+            padding: rem(13);
+            width: 20%;
+
+            &s {
+                margin: rem(-13);
+            }
+
+            &-inner {
+                padding: rem(50) rem(25);
+                background: color(white);
+            }
+
+            &-head {
+                margin: 0 0 rem(45);
+            }
+
+            &-body {
+                flex: 1;
+
+                p {
+                    margin: 0 0 rem(70);
+                }
+            }
+
+            img {
+                @include image-size(rem(104), rem(104));
+                margin: 0 0 rem(35);
+            }
+
+            span {
+                @include font(rem(17), $base-font--size, weight(regular), 1, color(black));
+            }
+
+            h6 {
+                @include font(0, 18px, weight(bold), 22px, color(black));
+                word-break: break-word;
+            }
+
+            .button:last-of-type {
+                margin: rem(20) 0 0;
+            }
+
+            &.selected .button {
+                background: color(secondary);
+                color: color(white);
+            }
+
+            @media all and (max-width: 1600px) {
+                width: 33.3%;
+            }
+
+            @media all and (max-width: 1200px) {
+                width: 50%;
+            }
+
+            @include device(tablet) {
+                width: 100%;
+            }
+        }
+
+        .modal {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1600px;
+            height: 740px;
+            z-index: 1;
+
+            &-bg {
+                display: none;
+                content: "";
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background: rgba(0, 0, 0, .7);
+            }
+
+            &-sidebar {
+                padding: rem(45) rem(50);
+                width: 300px;
+                text-align: center;
+
+                img {
+                    margin: 0 0 rem(35);
+                    @include image-size(rem(103), rem(103));
+                }
+
+                p {
+                    margin: 0;
+                    color: color(black);
+                }
+
+                strong {
+                    @include font(0, rem(18), weight(bold), 24px, color(black));
+                }
+
+                @include responsive(width, 100%, tablet);
+            }
+
+            &-content {
+                flex: 1;
+                padding: rem(50) rem(30);
+                background: color(off-white);
+                overflow-y: scroll;
+
+                > div:not(.close) {
+                    > *:last-child {
+                        margin: 0;
+                    }
+                }
+
+                .close {
+                    top: rem(18);
+                    right: rem(23);
+                    opacity: 1;
+                    cursor: pointer;
+
+                    label {
+                        @include font(0, $base-font--size, weight(regular), 1, color(black));
+                        margin: 0 rem(12) 0 0;
+                        cursor: pointer;
+                    }
+
+                    img {
+                        @include image-size(rem(18), rem(18));
+                    }
+                }
+
+                p, li {
+                    @include font(rem(40), $base-font--size, weight(regular), $base-font--line-height, color(brown3));
+                }
+
+                li {
+                    position: relative;
+                    padding: 0 0 0 rem(30);
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        top: rem(5);
+                        left: 0;
+                        width: 16px;
+                        height: 10px;
+                        background: url('/assets/application/check.svg') 50% / cover;
+                    }
+                }
+            }
+
+            @media all and (max-width: 1600px) {
+                width: 100%;
+            }
+
+            @include responsive(height, initial, tablet);
+        }
+    }
+
+    &__navigation {
+        @include flex-between;
+        padding: rem(14) rem(40);
+        width: 66%;
+        background: color(white);
+
+        .button {
+            @media all and (max-width: 1650px) {
+                padding: 10px;
+            }
+
+            @include device(tablet) {
+                display: block;
+                margin: 0 0 spacing(xxs) !important;
+
+                &:last-of-type {
+                    margin: 0;
+                }
+            }
+        }
+
+        @include device(tablet) {
+            display: block;
+            width: 100%;
+        }
+    }
+
+    &__form {
+        @include flex-between;
+
+        label {
+            color: color(_brown3);
+            font-size: 16px;
+
+            &.required {
+                &::after {
+                    content: " *";
+                    color: red;
+                }
+            }
+        }
+
+        .form-group {
+
+            .upload {
+                border: 1px solid color(brown6);
+                margin: rem(10) 0 0;
+                padding: rem(12);
+                background: #fff;
+            }
+
+            .loader img {
+                width: 30px;
+            }
+
+            .delete {
+                cursor: pointer;
+            }
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: color(brown3);
+        }
+
+        .form-check-inline {
+            margin-right: rem(33);
+
+            label {
+                color: color(black);
+                margin-left: rem(8);
+            }
+        }
+
+        .sectors .form-check-inline {
+            display: block;
+            margin-bottom: rem(20);
+            margin-right: 0;
+        }
+
+        input {
+            border: 1px solid color(brown6);
+            height: 44px;
+
+            &[type=date] {
+                font-family: inherit;
+            }
+        }
+
+        input[type='checkbox'],
+        input[type='radio'] {
+            @include image-size(rem(16), rem(16));
+            margin-top: 0.1rem;
+        }
+
+        input[type='checkbox'] {
+            border-radius: 4px;
+
+            &:checked {
+                background-color: color(primary3);
+            }
+        }
+
+        input[type='radio'] {
+            background-color: color(white);
+
+            &:checked {
+                border: 1px solid color(brown6);
+                outline: none;
+                outline-width: 0;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%237aa0d7'/%3e%3c/svg%3e");
+            }
+        }
+
+        .snippet {
+            padding: rem(4) rem(8);
+            background: color(brown7);
+            color: color(brown3);
+            margin-bottom: rem(16);
+            font-size: 16px;
+        }
+
+        .form-area {
+            width: 66%;
+
+            @include responsive(width, 100%, tablet);
+        }
+
+        .info {
+            width: 28%;
+
+            p {
+                @include font(30px, font(m), $base-font--weight, 26px, color(black));
+
+                &:last-of-type {
+                    margin: 0;
+                }
+            }
+
+            @include device(tablet) {
+                margin: 0 0 rem(100);
+                width: 100%;
+            }
+        }
+
+        &.personnel {
+            .row {
+                &::after {
+                    content: '';
+                    height: 1px;
+                    background: color(border);
+                    @include position(absolute, '', 15px, rem(-14.5), 15px);
+                }
+
+                &:last-of-type::after {
+                    display: none;
+                }
+            }
+
+            .snippet {
+                margin-bottom: rem(38);
+            }
+
+            .add-element {
+                margin: 0 0 rem(24);
+                height: auto;
+                text-align: center;
+                position: relative;
+
+                &::after,
+                &::before {
+                    height: 1px;
+                    content: '';
+                    margin: auto;
+                    background: color(border);
+                }
+
+                &::after {
+                    @include position(absolute, 0, calc(50% + 1.2rem), 0, 0);
+                }
+
+                &::before {
+                    @include position(absolute, 0, 0, 0, calc(50% + 1.2rem));
+                }
+
+                img {
+                    width: rem(25);
+                    cursor: pointer;
+                }
+            }
+        }
+
+        &.upload {
+            .t-and-c .button {
+                padding-left: rem(20);
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    right: 10px;
+                    transform: translateY(-50%);
+                    width: 20px;
+                    height: 20px;
+                    background: url('/assets/icons/download.svg') 50% / cover;
+                }
+            }
+
+            .add {
+                margin: rem(15) 0 0;
+                padding: 0 0 0 rem(30);
+                font-weight: weight(bold);
+                color: color(primary2);
+
+                &:hover {
+                    color: darken(color(primary2), 10%);
+                }
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    transform: translateY(-50%);
+                    width: 25px;
+                    height: 25px;
+                    background: url('/assets/icons/add.svg') 50% / cover;
+                }
+            }
+        }
+
+        .terms-ethics {
+
+            .button.active {
+                background: color(secondary);
+                color: color(white);
+            }
+
+            .upload {
+                display: none;
+
+                &.active {
+                    display: block;
+                }
+            }
+        }
+
+        @include responsive(flex-direction, column-reverse, tablet);
+    }
+
+    .submitted {
+
+        h3 {
+            margin: 0 0 rem(20);
+        }
+
+        hr {
+            margin: 0 0 rem(30) !important;
+        }
+
+        &-tag {
+            padding: rem(15) rem(20);
+            background: color(primary2);
+        }
+    }
+
+    @include responsive(padding, rem(110) rem(40), laptop);
+}

@@ -1,0 +1,76 @@
+.featured-jobs {
+    &-head {
+        background-color: #3666AC;
+        padding: 4.2rem 43px;
+        border-radius: 8px 8px 0 0;
+
+        h2 {
+            font-size: 34px;
+            font-weight: 700;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+    &-body {
+        padding: 3.125rem 2.5rem;
+        border-radius: 0 0 8px 8px;
+
+        &-label {
+            top: 0px;
+            right: 0px;
+            background-color: #4E80C9;
+            color: white;
+            padding: 13px 36px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 0 0 8px 8px;
+        }
+
+        h3 {
+            font-size: 26px;
+            line-height: 42px;
+            margin-bottom: 30px;
+        }
+
+        .body-link {
+            margin: 30px 0 60px;
+        }
+
+        .custom-bullet {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                position: relative;
+                padding-left: 20px;
+                margin-bottom: 22px;
+
+                &:before {
+                    content: "\2023"; /* Unicode for a right-pointing arrow */
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    font-weight: bold;
+                    color: #3666AC; /* Change the color to match your theme */
+                }
+
+                strong {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+
+    &-footer {
+        border-top: 1px solid #CECECE;
+
+        &-link {
+            margin-top: 40px
+        }
+    }
+}

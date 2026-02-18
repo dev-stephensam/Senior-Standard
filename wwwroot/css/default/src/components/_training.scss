@@ -1,0 +1,367 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Training
+\***************/
+
+$search-radius: 70px;
+
+.training {
+    @include row(tablet);
+
+    .callout_intro, .callout_outro, .module-item-head, .callout--events > h3 {
+        display: none;
+    }
+
+    .module-callout {
+        margin: 0;
+    }
+
+    .module-item {
+        border-bottom: 1px solid #CECECE;
+        margin: 0 0 rem(45);
+        padding: 0 0 rem(15);
+        width: 100% !important;
+
+        &-inner {
+            cursor: pointer;
+        }
+
+        &-body {
+            @include flex;
+            padding: 0 !important;
+            background: none !important;
+        }
+
+        &-cat {
+            margin: 0 rem(25) 0 0;
+        }
+
+        &-title {
+            display: block;
+            margin: 0 0 rem(15);
+        }
+
+        &-date {
+            display: block;
+            line-height: 1;
+        }
+    }
+
+    &__overview {
+        width: calc(2/3 * 100%);
+
+        .module-item {
+            &-head {
+                width: 50%;
+
+                img {
+                    display: none !important;
+
+                    @include device(tablet) {
+                        display: block !important;
+                    }
+                }
+
+                @include responsive(width, 100%, ipad);
+            }
+
+            &-bgimage {
+                display: block !important;
+
+                @include device(tablet) {
+                    display: none !important;
+                }
+            }
+
+            &-cat {
+                display: none !important;
+            }
+        }
+
+        .details {
+            display: flex;
+
+            @include device(tablet) {
+                display: block;
+            }
+        }
+
+        .mask {
+            width: 50%;
+            background: url(/assets/banner/mask-bg-2.svg);
+            @include mask-bg;
+
+            .callout--events > .label {
+                display: none;
+            }
+
+            a:not(.button) {
+                color: color(white);
+                text-decoration: underline;
+
+                &:hover {
+                    color: color(black);
+                }
+            }
+
+            @include device(ipad) {
+                width: 50%;
+            }
+
+            @include device(tablet) {
+                width: 100%;
+            }
+        }
+
+        @include device(laptop) {
+            width: 100% !important;
+            flex: 1;
+        }
+
+        @include responsive(flex, 1, tablet);
+    }
+
+    &__listings {
+        padding: rem(55) rem(100) rem(85) rem(40);
+        width: calc(1/3 * 100%);
+
+        .item {
+            border-bottom: 1px solid color(grey-100);
+            padding: rem(43) 0 1rem 0;
+            display: flex;
+
+            .details {
+                padding-left: rem(25);
+            }
+
+            .images div:nth-of-type(2) {
+                margin-left: rem(9);
+            }
+
+            img {
+                @include image-size(rem(49), rem(49));
+                border-radius: 50%;
+            }
+
+            h6 {
+                margin-bottom: 1rem;
+                font-weight: bold;
+                font-size: rem(16);
+            }
+
+            p {
+                font-size: rem(14);
+            }
+        }
+
+        .head-text {
+            margin-bottom: rem(30);
+        }
+
+        button {
+            margin-top: rem(57);
+        }
+
+        @include device(laptop) {
+            padding: rem(30) !important;
+            width: 100% !important;
+            flex: 1;
+        }
+    }
+
+    .search-area {
+        padding: rem(40);
+
+        .search-panel {
+            margin-bottom: 0;
+            background: none;
+
+            > * {
+                display: flex;
+                align-items: center;
+                font-size: rem(18);
+            }
+
+            div.button {
+                padding: 0 rem(35);
+                height: rem(60);
+                background: color(primary);
+                @include responsive(display, none, tablet);
+            }
+
+            &-wrapper {
+                flex: 1;
+
+                input {
+                    @include responsive(border-top-left-radius, 70px, tablet);
+                    @include responsive(border-bottom-left-radius, 70px, tablet);
+                }
+
+                @include responsive(border-top-left-radius, 70px, tablet);
+                @include responsive(border-bottom-left-radius, 70px, tablet);
+            }
+
+            input {
+                border: 0;
+                border-right: 1px solid #707070;
+                padding: 0 rem(25);
+                height: rem(40);
+                color: color(black);
+
+                @include responsive(font-size, font(xs), phone);
+            }
+
+            &-search {
+                border-bottom-right-radius: $search-radius;
+                border-top-right-radius: $search-radius;
+                padding: 0 rem(30) !important;
+                height: rem(60);
+                background: color(white);
+                cursor: pointer;
+            }
+
+            img {
+                @include image-size(rem(13.5), rem(13.5));
+            }
+        }
+
+        @include responsive(padding, rem(30), phone);
+    }
+
+    @include device(laptop) {
+        display: block !important;
+    }
+}
+
+.training__overview {
+
+    .label, .module-callout + .button, .module-callout + .button + .button {
+        display: none;
+    }
+
+    .callout {
+        flex: 1;
+    }
+
+    .module-item {
+        border: 0;
+        margin: 0;
+        padding: 0;
+
+        &-head, &-summary, &-content {
+            display: block;
+        }
+
+        &-cat, &-date, &-summary > *:not(*:first-of-type) {
+            display: none;
+        }
+
+        &-inner {
+            display: flex;
+            flex-direction: row;
+            cursor: initial;
+
+            @include device(ipad) {
+                display: block;
+            }
+        }
+
+        &-head {
+
+            img {
+                width: 100%;
+            }
+        }
+
+        &-bgimage {
+            height: 100%;
+        }
+
+        &-body {
+            flex: 1;
+        }
+
+        &-title, h1, h2, h3, h4, h5, h6 {
+            @include font(rem(30), font(l), weight(bold), 40px, color(white));
+        }
+
+        &-content {
+            padding: rem(55) rem(40);
+            @include mask-blue;
+            background-image: url(/assets/banner/mask-bg-2.svg);
+
+            > *, * {
+                color: color(white);
+            }
+
+            a:not(.button) {
+                text-decoration: underline;
+
+                &:hover {
+                    color: color(black) !important;
+                }
+            }
+
+            > .button {
+                display: inline-block;
+                margin: rem(40) 0 0;
+            }
+
+            @include responsive(padding, rem(30), phone);
+        }
+
+        .button {
+            display: inline-block;
+        }
+    }
+}
+
+.mask {
+    padding: rem(55) rem(40) rem(90);
+
+    .module-item {
+        border: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        &-inner:hover {
+            .module-item-title {
+                color: color(white);
+            }
+        }
+
+        &-body {
+            display: block;
+        }
+
+        &-title {
+            @include font(rem(45), font(l), weight(bold), rem(40), color(white));
+        }
+
+        &-content > *:last-child {
+            margin: 0;
+        }
+
+        p {
+            display: block;
+            margin: 0 0 rem(30);
+            color: color(white);
+        }
+
+        &-cat, p.module-item-date {
+            display: none;
+        }
+
+        &-summary > * {
+            color: color(white);
+        }
+    }
+
+    .button {
+        margin: rem(35) 0 0;
+    }
+
+    @include responsive(padding, rem(30), phone);
+}

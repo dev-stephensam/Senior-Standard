@@ -1,0 +1,126 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+  Standard 2Col
+\***************/
+
+.standard-2col {
+    margin-top: rem(-60);
+    padding: rem(110) 0 0;
+    background: color(off-white) url('/assets/graphics/proffesional-care-bg.svg') 50% / cover;
+
+    .main-content {
+
+        &-container {
+            margin: 0 auto;
+            padding: 0 spacing(s) spacing(xxxl);
+            max-width: 960px;
+
+            @media all and (max-width: 1200px) {
+                padding: 0 spacing(s);
+            }
+        }
+
+        h2 {
+            @include font(rem(40), font(l), weight(bold), 42px, color(black));
+        }
+
+        iframe {
+            width: 100%;
+            min-height: 400px;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .img {
+
+            &-parent {
+                margin: 0 0 spacing(xxxl);
+            }
+
+            &_left {
+                float: left;
+                margin: 0 20px 20px 0;
+            }
+
+            &_right {
+                float: right;
+                margin: 0 0 20px 20px;
+            }
+
+            &_full {
+                max-width: none;
+                width: 100%;
+                height: auto;
+                margin: 0 0 20px;
+            }
+        }
+
+        ul, ol {
+            margin: 0 0 spacing(m);
+            counter-reset: counter;
+
+            li {
+                padding: 0 0 0 spacing(s);
+                @include pseudo();
+                @include font(0, $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+
+                &::before {
+                    left: 0;
+                }
+            }
+        }
+
+        ul li::before {
+            border-radius: 50%;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            background: color(primary);
+        }
+
+        ol li::before {
+            counter-increment: counter;
+            content: counter(counter) ".";
+            color: color(primary);
+        }
+        //bespoke
+        //search
+        .search-panel {
+            margin: spacing(m) 0;
+            min-width: 100%;
+        }
+        //featured webinar
+        .featured-webinar {
+            padding-right: 0;
+            padding-left: 0;
+            background: none;
+
+            &__bg-group {
+                margin: 0;
+            }
+
+            &__bg-area *:not(.label) {
+                color: color(white);
+            }
+        }
+    }
+
+    .sidebar {
+        width: 625px;
+
+        &-inner {
+            padding: rem(60) rem(140) rem(60) rem(85);
+
+            @include responsive(padding, rem(60) rem(30) rem(60) rem(50), tablet);
+        }
+
+        @media all and (max-width: 1200px) {
+            margin: rem(30) 0 0;
+            width: 100%;
+        }
+    }
+}

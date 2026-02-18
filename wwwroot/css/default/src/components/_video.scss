@@ -1,0 +1,70 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Video
+\***************/
+
+.video {
+    @include flex-y-center-center;
+    flex: 1;
+    position: relative;
+
+    &::before {
+        content: '';
+        background: color(overlay);
+        @include position(absolute, 0, 0, 0, 0);
+    }
+
+    .bg {
+        @include image-size(rem(331), rem(337));
+    }
+
+    .play {
+        @include position(absolute, 0, 0, 0, 0);
+        @include image-size(rem(80), rem(80));
+        margin: auto;
+
+        &:hover,
+        &:active {
+            border: 2px solid color(secondary);
+            border-radius: 50%;
+        }
+    }  
+
+    @include device(laptop) {
+        min-height: 500px;
+    }
+}
+
+.video-block {
+    .video-button {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.7);
+        cursor: pointer;
+        z-index: 1;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-image: url(/assets/icons/play.svg);
+        }
+    }
+
+    .iframe-parent {
+        padding-top: 56.25%;
+
+        iframe {
+            top: 0;
+            left: 0;
+        }
+    }
+}

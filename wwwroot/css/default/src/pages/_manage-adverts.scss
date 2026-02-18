@@ -1,0 +1,69 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Manage Adverts
+\***************/
+
+.manage-adverts {
+
+    .main-content {
+        @media all and (max-width: 1200px) {
+            margin: 0 0 rem(40);
+        }
+    }
+
+    .form_title_wrapper > * {
+        border-bottom: 1px solid color(border);
+        padding: 0 0 rem(10);
+        @include font(rem(45), font(l), weight(bold), 40px, color(black));
+    }
+
+    .fb_content_area p {
+        @include font(rem(75), font(m), weight(regular), 26px, color(black));
+    }
+
+    .form_callout_wrapper > div {
+        display: flex;
+        flex-wrap: wrap;
+        margin: rem(-10) rem(-10) 0;
+    }
+
+    .field_cont {
+        padding: rem(10);
+        width: 100%;
+
+        select {
+            min-height: 38px;
+        }
+
+        &.text {
+            &_small {
+                width: 33.3%;
+            }
+
+            &_med {
+                width: 50%;
+            }
+        }
+
+        @include responsive(width, 100%, tablet);
+    }
+
+    .sidebar {
+        &-inner {
+            margin: 0 auto;
+            max-width: 960px;
+
+            @media all and (max-width: 1200px) {
+                padding: 0 rem(20);
+            }
+        }
+
+        @include responsive(width, 625px, laptop);
+
+        @media all and (max-width: 1200px) {
+            width: 100% !important;
+        }
+    }
+}

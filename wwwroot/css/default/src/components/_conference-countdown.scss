@@ -1,0 +1,72 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Conference Countdown
+\***************/
+
+.conference-countdown {
+    padding-top: rem(40);
+    padding-bottom: rem(40);
+    background: url('/assets/conference/2025/countdown-bg.svg');
+
+    &-content {
+
+        h4 {
+            @include font(0, rem(30), weight(bold), 37px, color(white));
+        }
+
+        @media all and (min-width: 1200px) {
+            margin: 0 rem(85) 0 0;
+        }
+    }
+
+    &-countdown {
+        margin: rem(30) 0 0;
+
+        @media all and (min-width: 1200px) {
+            margin: 0;
+        }
+    }
+
+    .date-wrapper {
+        border-radius: rem(8);
+        padding: rem(22) rem(55);
+        background-color: #3666AC;
+
+        &-01 {
+            @media all and (min-width: 768px) {
+                margin: 0 rem(55) 0 0;
+            }
+        }
+
+        &-02 {
+            margin: rem(30) 0 0;
+
+            @media all and (min-width: 768px) {
+                margin: 0;
+            }
+        }
+
+        .divider {
+            @include font(0, rem(51), weight(bold), 1, #AACCFF);
+        }
+    }
+
+    .date {
+
+        h2 {
+            min-width: 73px;
+            @include font(0, rem(51), weight(bold), 1, color(white));
+        }
+
+        small {
+            @include font(0, rem(18), weight(regular), 1, #AACCFF);
+        }
+    }
+
+    @media all and (min-width: 1200px) {
+        padding-top: rem(115);
+        padding-bottom: rem(115);
+    }
+}

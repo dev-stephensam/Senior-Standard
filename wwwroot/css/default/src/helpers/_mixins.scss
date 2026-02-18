@@ -1,0 +1,229 @@
+﻿@import "_variables.scss";
+
+/***************\
+   Mixins
+\***************/
+
+//font
+//usage: @include font(margin-bottom, font-size, font-weight, line-height, colour);
+@mixin font($spacing, $size, $weight, $line-height, $color) {
+    margin-bottom: $spacing;
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height;
+    color: $color;
+}
+
+//bg-image
+//usage: @include bg-image(bg-colour, position, size);
+@mixin bg-image($colour: color(secondary), $position: 50%, $size: cover) {
+    background: $colour $position / $size;
+}
+
+//pseudo
+//usage: @include pseudo(location, content, position);
+@mixin pseudo($loc: before, $content: '', $pos: absolute) {
+    position: relative;
+
+    &::#{$loc} {
+        content: $content;
+        position: $pos;
+    }
+}
+
+//position
+//usage: @include position(position, top, right, bottom, left);
+@mixin position($position, $top, $right, $bottom, $left) {
+    position: $position;
+    top: $top !important;
+    right: $right !important;
+    bottom: $bottom;
+    left: $left !important;
+}
+
+//flex-column
+//usage: @include flex-column
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+//flex-x-between
+//usage: @include flex-x-between;
+@mixin flex-x-between {
+    @include flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+//flex-center
+//usage: @include flex-center;
+@mixin flex-center {
+    @include flex;
+    align-items: center;
+}
+
+//flex-y-between
+//usage: @include flex-y-between;
+@mixin flex-y-between {
+    @include flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+//flex-x-center
+//usage: @include flex-x-center;
+@mixin flex-x-center {
+    @include flex;
+    justify-content: center;
+    align-items: center;
+}
+
+//flex-y-center
+//usage: @include flex-y-center;
+@mixin flex-y-center {
+    @include flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+//flex-center
+//usage: @include flex-y-center-center;
+@mixin flex-y-center-center {
+    @include flex-y-center;
+    align-items: center;
+}
+
+//flex-between
+//usage: @include flex-between;
+@mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+}
+
+//background mask
+//usage: @include mask-bg;
+@mixin mask-bg {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #4e80c9;
+}
+
+//background mask blue
+//usage: @include mask-blue;
+@mixin mask-blue {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: color(mask-blue);
+}
+
+//background mask green
+//usage: @include mask-green;
+@mixin mask-green {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: color(mask-green);
+}
+
+//image size
+//usage: @include image-size(w, h);
+@mixin image-size($width, $height) {
+    width: $width;
+    height: $height;
+}
+
+//flex
+//usage: @include flex;
+@mixin flex {
+    display: flex !important;
+}
+
+//grid
+//usage: @include grid;
+@mixin grid {
+    display: block !important;
+}
+
+//container
+//usage: @include container;
+@mixin container {
+    padding: 0.8rem 10%;
+}
+
+//property animation
+//usage: @include property-animation(property);
+@mixin property-animation($property) {
+    transition-property: $property;
+    transition-duration: 7000ms;
+}
+
+//slide menu
+//usage: @include slide-menu;
+@mixin slide-menu {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 99;
+    left: 0;
+    right: 25%;
+    padding: 2rem 10%;
+    background: color(light);
+    transform: translateX(-150%);
+    overflow-y: auto;
+    transition: transform 700ms ease-in-out;
+
+    img {
+        margin-bottom: 2rem;
+    }
+
+    ul {
+        display: block !important;
+    }
+
+    li {
+        list-style: none;
+        cursor: pointer;
+        margin: 2rem 0 1.2rem 0 !important;
+
+        a {
+            color: color(_black) !important;
+        }
+    }
+}
+
+//row breakpoints
+//usage: @include row(breakpoint);
+@mixin row($breakpoint) {
+    @include flex;
+
+    @media all and (max-width: $breakpoint) {
+        @include grid;
+    }
+}
+
+//responsive
+//usage: @include responsive(property, value, breakpoint);
+@mixin responsive($property, $value, $breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media only screen and (max-width: breakpoint($breakpoint)) {
+            #{$property}: $value !important;
+        }
+    }
+    @else {
+        @warn "No value could be retrieved from `#{$breakpoint}`. " + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    }
+}
+
+//breakpoints
+//usage: @include device(breakpoint);
+@mixin device($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media only screen and (max-width: breakpoint($breakpoint)) {
+            @content;
+        }
+    }
+    @else {
+        @warn "No value could be retrieved from `#{$breakpoint}`. " + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    }
+}

@@ -1,0 +1,19 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+  Standard 
+\***************/
+
+.banner + .standard {
+
+    .umb-block-grid > .umb-block-grid__layout-container > .umb-block-grid__layout-item:first-child > section:first-child { //padding for the first section when using the page with banner template
+        @media all and (min-width: 1300px) {
+            padding-top: rem(110);
+        }
+    }
+
+    @media all and (min-width: 1300px) {
+        margin: rem(-56) 0 0;
+    }
+}

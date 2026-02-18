@@ -1,0 +1,377 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Professionals
+\***************/
+
+.professionals {
+
+    ul, ol {
+        margin: 0 0 spacing(m);
+        counter-reset: counter;
+
+        li {
+            padding: 0 0 0 spacing(s);
+            @include pseudo();
+            @include font(0, $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+
+            &::before {
+                left: 0;
+            }
+        }
+    }
+
+    ul li::before {
+        border-radius: 50%;
+        top: 11px;
+        width: 5px;
+        height: 5px;
+        background: color(primary);
+    }
+
+    ol li::before {
+        counter-increment: counter;
+        content: counter(counter) ".";
+        color: color(primary);
+    }
+
+    .featured, .membership {
+        &__text, &__image {
+            width: 50%;
+        }
+
+        &__text div > *:last-child {
+            margin: 0;
+        }
+
+        &__image P {
+            margin: 0;
+        }
+    }
+
+    .featured {
+        padding: rem(110) rem(160) rem(40);
+        margin: rem(-60) 0 0;
+        background: color(off-white-alt) url(/assets/graphics/grey-striped-bg.svg) 50% / cover;
+        @include row(tablet);
+
+        .standard_content_header {
+            margin: 0 0 spacing(xl) !important;
+        }
+
+        &__text {
+            padding: 0 rem(90) 0 0;
+
+            @include device(ipad) {
+                padding: 0 0 rem(90);
+                width: 100%;
+            }
+        }
+
+        &__image {
+
+            img {
+                width: 100%;
+            }
+
+            @include responsive(width, 100%, ipad);
+        }
+
+        @include device(laptop) {
+            margin: 0;
+            padding: rem(40) rem(30);
+        }
+
+        @include responsive(display, block, ipad);
+        @include responsive(padding, rem(30), phone);
+    }
+
+    .guide {
+        margin: 0;
+        padding: rem(50) 0;
+        background: color(white);
+
+        .nav-tabs .nav-link {
+            filter: none !important;
+
+            .link-pointer {
+                height: calc(100% - 20px);
+            }
+
+            &.slick-current .link-pointer {
+                clip-path: none !important;
+                box-shadow: 0px 8px 15px -3px rgba(0,0,0,0.3);
+
+                .button {
+                    display: block;
+                }
+            }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        @include device(ipad) {
+            margin: 0 0 rem(45);
+            padding: rem(70) 0 rem(45);
+        }
+    }
+
+    .membership {
+        @include row(tablet);
+        padding: 0 0 rem(50);
+
+        &__image {
+            background-size: cover;
+            background-position: 50%;
+
+            @include responsive(width, 100%, ipad);
+        }
+
+        &__text {
+            padding: rem(50) rem(160) rem(50) rem(50);
+
+            @include responsive(padding, rem(40) rem(30), laptop);
+            @include responsive(width, 100%, ipad);
+            @include responsive(padding, rem(30), phone);
+        }
+
+        .button-parent {
+            margin: 0 0 rem(10);
+
+            &:last-of-type {
+                margin: 0;
+            }
+        }
+
+        @include responsive(display, block, ipad);
+        @include responsive(padding, 0 0 rem(30), phone);
+    }
+    //training
+    .training {
+        flex-direction: row-reverse;
+    }
+
+    .training__overview {
+        display: flex;
+        flex-direction: column;
+
+        > .callout {
+            flex: 1;
+        }
+
+        .module-callout {
+            height: 100%;
+        }
+
+        .label, .module-callout + .button + .button {
+            display: none;
+        }
+
+        .module-item {
+            border: 0;
+            margin: 0;
+            padding: 0;
+
+            &-head, &-summary, &-content {
+                display: block;
+            }
+
+            &-date, &-summary > *:not(*:first-of-type) {
+                display: none;
+            }
+
+            &-inner {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: row-reverse;
+                width: 100%;
+                cursor: initial;
+            }
+
+            &-bgimage {
+                height: 100%;
+            }
+
+            &-body {
+                flex: 1;
+            }
+
+            &-title {
+                @include font(rem(30), font(l), weight(bold), 40px, color(white));
+
+                &::before {
+                    display: block;
+                    content: "Featured training course";
+                    padding: rem(10);
+                    max-width: 220px;
+                    @include font(rem(30), font(xs), weight(bold), 1, color(primary));
+                    background: color(white);
+                    text-transform: uppercase;
+                }
+            }
+
+            &-content {
+                padding: rem(50) rem(40);
+                @include mask-blue;
+                background-image: url(/assets/banner/mask-bg-2.svg);
+
+                > *, * {
+                    color: color(white);
+                }
+
+                a:not(.button) {
+                    text-decoration: underline;
+
+                    &:hover {
+                        color: color(black) !important;
+                    }
+                }
+
+                > .button {
+                    display: inline-block;
+                    margin: rem(40) 0 0;
+                }
+
+                @include responsive(padding, rem(30), phone);
+            }
+        }
+    }
+
+    .training__listings {
+        padding: rem(50) rem(40) rem(50) rem(145);
+    }
+
+    .featured-webinar {
+        padding: 0;
+        background: none;
+
+        &__bg-group {
+            margin: 0;
+            width: calc(2/3 * 100%);
+
+            @include responsive(width, 100%, laptop);
+        }
+
+        &__bg-area {
+            @include responsive(width, 100%, ipad);
+
+            .content {
+                padding: rem(70) rem(40) rem(70) rem(145);
+
+                @include responsive(padding, rem(30), laptop);
+            }
+
+            .label {
+                margin: 0 0 rem(65);
+
+                @include responsive(margin, 0 0 rem(40), phone);
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                @include font(rem(30), font(l), weight(bold), 40px, color(white));
+            }
+        }
+
+        &__bg-image {
+            width: initial !important;
+            flex: 1;
+        }
+
+        &__text {
+            padding: rem(70) rem(160) rem(135) spacing(l);
+            width: calc(1/3 * 100%);
+
+            h1, h2, h3, h4, h5, h6 {
+                @include responsive(margin, 0 0 rem(40), phone);
+            }
+
+            @include device(laptop) {
+                padding: rem(30) !important;
+                width: 100%;
+            }
+        }
+    }
+
+    .grid-contact-bg {
+        padding: rem(30) rem(160) rem(0) rem(145);
+        background: color(off-white2) url(/assets/graphics/professionals-mask-bg.svg) no-repeat;
+
+        @include responsive(padding, rem(30), laptop);
+    }
+
+    .grid {
+        padding: 0 0 rem(115);
+
+        .row {
+            margin: 0 rem(-30);
+
+            > * {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                border: 0 !important;
+                padding: rem(40) rem(30);
+
+                > *:first-child, > *:last-child {
+                    margin: 0;
+                }
+
+                @include responsive(flex, 50%, laptop);
+                @include responsive(flex, 100%, ipad);
+            }
+        }
+
+        img {
+            margin: 0 0 spacing(l);
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(rem(40), font(l), weight(bold), 42px, color(black));
+        }
+
+        .button-parent {
+            margin: auto 0 0 !important;
+        }
+
+        @include responsive(padding, 0 0 spacing(l), tablet);
+    }
+
+    .contact {
+
+        .description, .contact-form {
+            @include responsive(padding, rem(30), phone);
+        }
+
+        .image p {
+            margin: 0;
+        }
+
+        .description {
+            flex: 1;
+            background: color(primary) url(/assets/graphics/event-details-form-bg.svg) 50%/cover;
+
+            * {
+                color: color(white);
+            }
+        }
+
+        .form iframe {
+            min-height: 845px;
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .share-links {
+        padding: rem(50) rem(145);
+        background: color(off-white2);
+
+        @include responsive(padding, rem(30), laptop);
+    }
+}

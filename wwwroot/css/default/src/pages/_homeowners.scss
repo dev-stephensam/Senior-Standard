@@ -1,0 +1,452 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Homeowners
+\***************/
+
+.homeowners {
+
+    .banner {
+
+        &__image img {
+            @media all and (max-width: 1200px) {
+                min-height: rem(390) !important;
+            }
+        }
+
+        &__text {
+            @media all and (max-width: 1200px) {
+                padding: 0 rem(40);
+            }
+        }
+
+        @include device(ipad) {
+            > .dynamic_callout_container img {
+                height: 270px !important;
+            }
+
+            .search-panel-master {
+                position: absolute;
+                bottom: -256px;
+                margin: 0;
+            }
+        }
+    }
+
+    .intro {
+        display: flex;
+        margin: rem(-60) 0 0;
+        padding: rem(140) rem(30) rem(145);
+        justify-content: center;
+        background: #F1F1F1 url(/assets/graphics/grey-striped-bg.svg) no-repeat;
+
+        > div {
+            margin: 0 auto;
+            max-width: 1145px;
+
+            > *:last-child {
+                margin: 0;
+            }
+
+            @include responsive(width, 100%, tablet);
+        }
+
+        @include responsive(padding, rem(350) rem(30) rem(30), ipad);
+        @include responsive(display, block, tablet);
+    }
+
+    .guide {
+        margin: 0;
+        padding: rem(50) 0 0;
+
+        .nav-tabs {
+            z-index: 1;
+        }
+
+        .tab-content {
+            z-index: 0;
+        }
+    }
+
+    .promotion {
+        @include row(ipad);
+        padding: rem(60) rem(160);
+
+        &__text {
+            margin: 0 rem(110) 0 0;
+            width: 542px;
+
+            h3 {
+                margin-bottom: rem(70);
+                max-width: 360px;
+
+                @include device(laptop) {
+                    max-width: 100%;
+                }
+            }
+
+            @include device(laptop) {
+                margin: 0 0 rem(40);
+                width: 100%;
+            }
+        }
+
+        &__video {
+            flex: 1;
+        }
+
+        .video {
+
+            &::before {
+                display: none;
+            }
+
+            &-button {
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background: rgba(0, 0, 0, .7);
+                cursor: pointer;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 80px;
+                    height: 80px;
+                    background-image: url('/assets/icons/play.svg');
+                }
+            }
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+
+            @include responsive(min-height, 300px, ipad)
+        }
+
+        &__action {
+            margin-top: rem(60);
+
+            img {
+                margin: 0 spacing(s) 0 0;
+                @include image-size(rem(106), auto);
+
+                @include device(phone) {
+                    margin: 0 0 spacing(s);
+                }
+            }
+
+            .dynamic_callout_container {
+                display: flex;
+                align-items: center;
+
+                @include device(phone) {
+                    display: block;
+                }
+            }
+        }
+
+        @include device(laptop) {
+            display: block !important;
+            padding: rem(120) rem(40) rem(40);
+        }
+    }
+
+    .member {
+        @include row(ipad);
+        padding: rem(60) rem(160) 0;
+        background: url(/assets/banner/membership-check-bg.svg);
+        background-color: color(off-white);
+        background-size: cover;
+        background-color: color(off-white-alt);
+
+        h6 {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: rem(70);
+        }
+
+        hr {
+            border-top: 1px solid color(border);
+            margin: 3rem 0;
+        }
+
+        &__qualities {
+            margin: 0 rem(110) 0 0;
+            width: 542px;
+
+            .inner {
+                width: 100%;
+                display: block;
+                padding: rem(112) rem(50) rem(121) rem(50);
+                clip-path: polygon(100% 0, 100% 95%, 50% 100%, 0 95%, 0 51%, 0 0);
+
+                @include responsive(padding, rem(30), phone);
+            }
+
+            h3 {
+                text-align: center;
+            }
+
+            p {
+                text-align: center;
+            }
+
+            ul {
+                padding: 0;
+
+                li {
+                    margin-bottom: rem(30);
+                    padding-left: rem(24);
+                    list-style: none;
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        background: color(primary);
+                        @include position(absolute, 0.6rem, '', '', 0);
+                        border-radius: 50%;
+                        @include image-size(rem(11), rem(11));
+                    }
+                }
+            }
+
+            img {
+                @include image-size(rem(106), rem(114));
+                margin-top: rem(32);
+            }
+
+            @include device(laptop) {
+                margin: 0 rem(40) 0 0;
+            }
+
+            @media all and (max-width: 1200px) {
+                width: 100%;
+                margin: 0 0 rem(40);
+            }
+        }
+
+        &__check {
+            flex: 1;
+
+            img {
+                display: block;
+                margin: 0 0 rem(108);
+                width: 100%;
+
+                @include device(ipad) {
+                    margin: 0 0 rem(40);
+                }
+            }
+        }
+
+        @include device(laptop) {
+            padding: rem(40);
+        }
+
+        @media all and (max-width: 1200px) {
+            display: block !important;
+        }
+    }
+
+    .membership {
+        padding: 0 rem(160) rem(50);
+
+        .areas {
+            margin: 0 0 rem(60);
+
+            &__card {
+                position: relative;
+                width: 25%;
+
+                .inner {
+                    padding: rem(60) rem(50) rem(75);
+
+                    @include device(tablet) {
+                        padding: rem(30);
+                    }
+                }
+
+                &:nth-of-type(1) {
+                    z-index: 4;
+                }
+
+                &:nth-of-type(2) {
+                    z-index: 3;
+
+                    @include device(tablet) {
+                        margin: -140px auto 0;
+
+                        .inner {
+                            padding-top: 170px;
+                        }
+                    }
+                }
+
+                &:nth-of-type(3) {
+                    z-index: 2;
+
+                    @media all and (max-width: 1200px) {
+                        margin: -140px auto 0;
+
+                        .inner {
+                            padding-top: 170px;
+                        }
+                    }
+                }
+
+                &:nth-of-type(4) {
+                    z-index: 1;
+
+                    @media all and (max-width: 1200px) {
+                        margin: -140px auto 0;
+
+                        .inner {
+                            padding-top: 170px;
+                        }
+                    }
+                }
+
+                @media all and (max-width: 1200px) {
+                    margin: 0 auto;
+                    width: 50%;
+                }
+
+                @include responsive(width, 100%, tablet);
+            }
+
+            .dynamic_callout_container > * {
+                text-align: center;
+            }
+
+            h3 {
+                margin: 0 0 35px;
+            }
+
+            p:last-of-type {
+                margin: rem(75) 0 0;
+            }
+
+            img {
+                @include image-size(rem(107), rem(107));
+
+                @include responsive(margin, 0 0 spacing(m), phone);
+            }
+        }
+
+        @include responsive(padding, 0 rem(40) rem(40), laptop);
+    }
+
+    .quicklinks {
+        padding: rem(50) rem(160);
+
+        .powernav_title {
+            @include font(rem(60), font(l), weight(bold), 40px, color(black));
+        }
+
+        ul, ol {
+            counter-reset: counter;
+
+            li {
+                padding: 0 0 0 spacing(s);
+                list-style: none;
+                @include pseudo();
+                @include font(spacing(s), $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+
+                &::before {
+                    left: 0;
+                }
+            }
+
+            &:last-of-type li:last-of-type {
+                margin: 0;
+            }
+        }
+
+        ul li::before {
+            border-radius: 50%;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            background: color(primary);
+        }
+
+        ol li::before {
+            counter-increment: counter;
+            content: counter(counter) ".";
+            color: color(primary);
+        }
+
+        @include responsive(padding, rem(40), laptop);
+    }
+
+    .search-panel {
+        margin: rem(60) 0 rem(49) 0;
+        min-width: 100%;
+
+        img {
+            margin: 0;
+        }
+
+        @include device(tablet) {
+            display: block !important;
+            border-radius: 0;
+            padding: 0 0 1px;
+
+            .button {
+                border-radius: 0;
+                width: 100%;
+            }
+
+            .input-group {
+                flex: 100%;
+                padding: rem(30);
+
+                > * {
+                    flex: 100% !important;
+                    border-bottom: 1px solid #707070;
+                    border-right: none !important;
+                }
+
+                input, select {
+                    flex: 100%;
+                    margin: 15px 0;
+                    padding: 16px 0;
+                }
+            }
+
+            .search {
+                display: block;
+                border: 0;
+                border-radius: 50px;
+                margin: 15px 30px;
+                padding: 10px 163px;
+                font-size: 16px;
+                font-weight: 700;
+                line-height: 1;
+                text-align: center;
+                background: color(primary);
+                color: #fff;
+                transition: all .2s;
+                cursor: pointer;
+            }
+        }
+
+        @include device(phone) {
+            .input-group {
+                padding: rem(30) rem(10);
+            }
+
+            .search {
+                margin: rem(15) rem(10);
+            }
+        }
+    }
+}

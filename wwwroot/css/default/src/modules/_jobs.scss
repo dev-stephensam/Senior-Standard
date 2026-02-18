@@ -1,0 +1,38 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Jobs
+\***************/
+
+.job {
+    &:first-child {
+        margin: 0 !important;
+    }
+
+    &-logo {
+        max-width: 215px;
+        max-height: 185px;
+        object-fit: cover;
+    }
+
+    li {
+        position: relative;
+        margin: 0 0 rem(18);
+        padding: 0 0 0 1.25rem;
+
+        &:last-of-type {
+            margin: 0;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 4px;
+            height: 6px;
+            background: url('/assets/icons/arrow-right.svg') 50% / contain no-repeat;
+        }
+    }
+}

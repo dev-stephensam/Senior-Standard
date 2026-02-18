@@ -1,0 +1,336 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   News
+\***************/
+
+.news {
+
+    .featured {
+        @include responsive(display, none, phone);
+    }
+
+    .filter {
+        margin: 0 0 rem(80);
+
+        label {
+            @include font(0, font(s), weight(medium), 1, color(black));
+        }
+
+        .categories {
+            margin: 0 0 0 rem(20);
+        }
+
+        .cat {
+            @include font(0, font(s), weight(bold), 1, #8A8A8A);
+            margin: 0 rem(20) 0 0;
+            cursor: pointer;
+            transition: $trans--fast;
+
+            &:last-of-type {
+                margin: 0;
+            }
+
+            &.active, &:hover {
+                color: color(black);
+            }
+        }
+    }
+
+    .module-item {
+        border: 0;
+        margin: 0 0 rem(50);
+        padding: 0 rem(16.5) rem(50);
+
+        &s {
+            margin: 0 rem(-16.5);
+
+            @include responsive(margin, 0, phone)
+        }
+
+        &-body {
+            background: none;
+        }
+
+        &:nth-child(5n)::before {
+            height: 1px;
+            content: '';
+            @include position(absolute, '', 0, '', 0);
+            background: color(border);
+            margin-top: rem(-50);
+
+            @include responsive(display, none, phone);
+        }
+
+        @include responsive(padding, 0, phone);
+    }
+
+    .other-listings {
+
+        h3 {
+            text-align: center;
+        }
+
+        .module {
+            &-callout {
+                margin: 0 auto;
+                max-width: 1185px;
+            }
+
+            &-item {
+                &-bgimage {
+                    min-height: 222px;
+                }
+            }
+        }
+    }
+
+    .module-callout, .module-callout .module-item {
+        margin: 0;
+
+        .module-item-body {
+            padding: rem(45) 0 0;
+        }
+    }
+}
+
+.news-detail {
+
+    .detail {
+        padding: rem(110) rem(160) rem(50) rem(160);
+        margin-top: rem(-60);
+        background-color: color(off-white-alt);
+        background-image: url(/assets/graphics/table-data.svg);
+        background-size: cover;
+        position: relative;
+
+        .top {
+            margin: 0 0 rem(30);
+
+            .button {
+                top: 50%;
+                right: rem(-310);
+                transform: translateY(-50%);
+            }
+        }
+
+        &-date {
+            @include font(0, font(xs), weight(regular), 1, color(grey-200));
+        }
+
+        .content {
+            max-width: 960px;
+            margin: auto;
+
+            h2 {
+                @include font(rem(40), font(l), weight(bold), 42px, color(black));
+            }
+
+            p {
+                line-height: 35px;
+            }
+
+            img {
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            .img {
+
+                &-parent {
+                    margin: 0 0 rem(30);
+                }
+
+                &_right {
+                    float: right;
+                    margin: 0 0 spacing(s) spacing(s);
+                }
+
+                &_left {
+                    float: left;
+                    margin: 0 spacing(s) spacing(s) 0;
+                }
+
+                &_right, &_left {
+                    @include device(phone) {
+                        float: none;
+                        margin: 0 0 spacing(s);
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+            }
+
+            > p:last-of-type {
+                margin: 0;
+            }
+
+            ul, ol {
+                margin: 0 0 spacing(m);
+                counter-reset: counter;
+
+                li {
+                    padding: 0 0 0 spacing(s);
+                    list-style: none;
+                    @include pseudo();
+                    @include font(spacing(s), $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+
+                    &::before {
+                        left: 0;
+                    }
+
+                    &:last-of-type {
+                        margin: 0;
+                    }
+                }
+            }
+
+            ul li::before {
+                border-radius: 50%;
+                top: 11px;
+                width: 5px;
+                height: 5px;
+                background: color(primary);
+            }
+
+            ol li::before {
+                counter-increment: counter;
+                content: counter(counter) ".";
+                color: color(primary);
+            }
+
+            blockquote {
+                margin: 0 0 rem(30);
+
+                p {
+                    @include font(0, $base-font--size, weight(bold), $base-font--line-height, color(secondary));
+
+                    &::before, &::after {
+                        content: '"';
+                    }
+                }
+            }
+
+            table {
+                margin: 0 0 rem(30);
+
+                td {
+                    padding: spacing(s);
+                    text-align: center;
+
+                    @include device(phone) {
+                        display: block;
+                        border: 0;
+                        margin: 0 0 spacing(s);
+                        padding: 0;
+                        width: 100% !important;
+                        text-align: left;
+                    }
+                }
+
+                @include responsive(border, 0, phone);
+            }
+
+            .button-parent .button {
+                margin: spacing(xxs) 0;
+            }
+        }
+
+        .button-group {
+            margin-top: rem(70);
+
+            img {
+                width: rem(18);
+
+                &:nth-of-type(2) {
+                    margin: 0 rem(34);
+                }
+            }
+        }
+
+        @include responsive(padding, rem(110) rem(30) rem(30), laptop);
+    }
+
+    .comments {
+        padding: rem(50) rem(30);
+        background: color(white);
+
+        &-container {
+            margin: auto;
+            max-width: 960px;
+        }
+
+        h3 {
+            @include font(rem(64), font(l), weight(bold), 1, color(black));
+        }
+
+        .add-comment {
+            border-bottom: 1px solid color(border);
+            margin: 0 0 rem(30);
+            padding: 0 0 rem(30);
+
+            .form_field {
+                margin: 0 0 rem(30);
+            }
+
+            input, textarea {
+                border: 1px solid color(border);
+                padding: 0.5rem;
+                width: 100%;
+                background: color(off-white);
+            }
+
+            &-button {
+                @include responsive(margin, spacing(xxs) 0 0, phone);
+            }
+        }
+
+        &-item {
+            border-bottom: 1px solid color(border);
+            margin: 0 0 rem(30);
+            padding: 0 0 rem(30);
+
+            &:last-of-type {
+                border: 0;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        &-name {
+            @include font(spacing(s), size(s), weight(bold), 1, color(black));
+        }
+
+        &-user-content {
+            @include font(0, size(s), weight(regular), 30px, color(grey-200));
+        }
+
+        img {
+            width: rem(18);
+        }
+
+        .texts {
+            margin-bottom: rem(63);
+            position: relative;
+
+            p {
+                margin-bottom: 0;
+            }
+
+            &::after {
+                content: '';
+                background: color(border);
+                height: 1px;
+                @include position(absolute, '', 0, rem(-31.5), 0);
+            }
+
+            &:last-of-type {
+                &::after {
+                    height: 0;
+                    background: none;
+                }
+            }
+        }
+    }
+}

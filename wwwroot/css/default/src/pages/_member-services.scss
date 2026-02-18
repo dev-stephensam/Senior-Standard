@@ -1,0 +1,406 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Services
+\***************/
+
+.member-services {
+    .banner__text h5 {
+        @include font(rem(30), rem(21), weight(bold), 1, color(white));
+    }
+
+    .intro {
+        display: flex;
+        margin: rem(-60) 0 0;
+        padding: rem(140) rem(30) rem(145);
+        justify-content: center;
+        background: #F1F1F1 url(/assets/graphics/grey-striped-bg.svg) no-repeat;
+
+        .dynamic_callout_container > *:last-child {
+            margin: 0;
+        }
+
+        img {
+            margin: 0 rem(83) 0 0;
+            @include image-size(rem(182), rem(182));
+
+            @include device(tablet) {
+                display: block;
+                margin: 0 auto rem(30);
+                @include image-size(rem(100), rem(100));
+            }
+        }
+
+        &__text {
+            width: 960px;
+            @include responsive(width, 100%, tablet);
+        }
+
+        @include responsive(padding, rem(100) rem(30) rem(30), ipad);
+        @include responsive(display, block, tablet);
+    }
+
+    .contact {
+        display: flex;
+
+        &__form {
+            padding: rem(100) rem(125) rem(90);
+            width: 625px;
+            background: url(/assets/graphics/event-details-form-bg.svg);
+            @include mask-blue;
+
+            textarea {
+                min-height: rem(120);
+            }
+
+            @include responsive(width, 100%, laptop);
+            @include responsive(padding, rem(30), ipad);
+        }
+
+        .form-callout {
+            .form_title_wrapper > * {
+                @include font(rem(40), rem(21), weight(bold), 1, color(white));
+            }
+
+            .form_field {
+                margin: 0 0 rem(20);
+            }
+
+            .button_field {
+                margin: rem(20) 0 0;
+                width: 100%;
+            }
+        }
+
+        &__content {
+            flex: 1;
+            align-items: flex-start;
+            padding: rem(90) 0 rem(85) 0;
+            @include row(tablet);
+
+            img {
+                margin-left: 6.4%;
+                @include image-size(38.3%, 100%);
+                object-fit: cover;
+
+                @include responsive(margin, 0, ipad);
+            }
+
+            .dynamic_callout_container {
+                flex: 1;
+                padding: rem(100) rem(90) rem(110);
+
+                > *:last-child {
+                    margin: 0;
+                }
+
+                @include responsive(padding, 0 0 0 rem(30), ipad);
+                @include responsive(padding, rem(30) 0 0, tablet);
+            }
+
+            @include responsive(padding, rem(30), ipad);
+            @include responsive(display, block, tablet);
+        }
+
+        @include device(laptop) {
+            flex-direction: column-reverse;
+        }
+    }
+
+    .search-area {
+        padding: rem(122) rem(30) rem(130);
+
+        .search-panel {
+            margin: auto;
+            width: 1045px;
+
+            @media all and (max-width: 1200px) {
+                display: block !important;
+                border-radius: 0;
+                padding: 0 0 1px;
+                width: 100%;
+                min-width: initial;
+
+                .button {
+                    border-radius: 0;
+                    width: 100%;
+                }
+
+                .input-group {
+                    flex: 100%;
+                    padding: rem(30);
+
+                    > * {
+                        flex: 100% !important;
+                        border-bottom: 1px solid #707070;
+                        border-right: none !important;
+                    }
+
+                    input, select {
+                        flex: 100%;
+                        margin: 15px 0;
+                        padding: 16px 0;
+                    }
+                }
+
+                .search {
+                    display: block;
+                    border: 0;
+                    border-radius: 50px;
+                    margin: 15px 30px;
+                    padding: 10px 163px;
+                    font-size: 16px;
+                    font-weight: 700;
+                    line-height: 1;
+                    text-align: center;
+                    background: color(primary);
+                    color: #fff;
+                    transition: all .2s;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        @media all and (max-width: 1200px) {
+            padding: rem(30);
+        }
+    }
+}
+
+//sections
+.grid .row {
+    margin: 0;
+
+    img {
+        width: 100%;
+    }
+
+    .col {
+        padding: 0;
+
+        &--1-2 {
+            flex: 50%;
+        }
+
+        &--1-3 {
+            flex: 33.3%;
+
+            @include responsive(flex, 50%, laptop);
+            @include responsive(flex, 100%, ipad);
+        }
+
+        &--2-3 {
+            flex: 66.6%;
+        }
+    }
+
+    .content-card {
+        display: flex;
+        flex-direction: column;
+
+        h3 {
+            margin: 0 0 rem(30);
+        }
+
+        .dynamic_callout_container {
+            padding: rem(80) rem(42) rem(75);
+            background: color(off-white);
+
+            @include responsive(padding, rem(30), tablet)
+        }
+
+        &--reverse {
+            flex-direction: column-reverse;
+        }
+
+        &-bg {
+            .dynamic_callout_container {
+                background: url(/assets/graphics/event-details-form-bg.svg);
+
+                > * {
+                    color: color(white);
+                }
+            }
+
+            &--white {
+                background: color(white);
+            }
+
+            &--blue .dynamic_callout_container {
+                @include mask-blue;
+            }
+
+            &--green .dynamic_callout_container {
+                @include mask-green;
+
+                .button {
+                    background: color(white);
+                    color: color(mask-green);
+                }
+            }
+        }
+    }
+
+    &--1 {
+        .col--l {
+            padding: rem(155) rem(105) rem(105) rem(160);
+            background: #F1F1F1 url(/assets/graphics/grey-striped-bg.svg) 50% / cover;
+
+            @include responsive(padding, rem(30), ipad);
+        }
+
+        .col--r {
+            @include device(tablet) {
+                margin: rem(30) 0 0;
+                height: rem(250);
+            }
+        }
+
+        @include responsive(display, block, tablet);
+    }
+
+    &--2 {
+        margin: -22px;
+        padding: rem(90) rem(160);
+        background: color(white);
+
+        .col {
+            padding: rem(22);
+
+            @include device(ipad) {
+                padding: 0 0 rem(30);
+
+                &:last-of-type {
+                    padding: 0;
+                }
+            }
+        }
+
+        @include device(ipad) {
+            margin: 0;
+            padding: rem(30);
+
+            .content-card {
+                flex-direction: column;
+            }
+        }
+    }
+
+    &--3 {
+        .col--l .dynamic_callout_container {
+            padding: rem(90) rem(130) rem(115);
+
+            @include responsive(padding, rem(30), ipad);
+        }
+
+        .col--r {
+            position: relative;
+            padding: rem(166) rem(370) rem(130) rem(100);
+            background: #F1F1F1 url(/assets/graphics/joint-elbow.svg) 50% / cover;
+
+            img {
+                @include image-size(rem(112), rem(112));
+                @include position(absolute, rem(87), rem(165), '', '');
+
+                @include responsive(right, rem(30), ipad);
+
+                @include device(tablet) {
+                    display: block;
+                    position: initial;
+                    margin: rem(30) auto 0;
+                }
+            }
+
+            @include responsive(padding, rem(30) rem(172) rem(30) rem(30), ipad);
+            @include responsive(padding, rem(30), tablet);
+        }
+    }
+
+    &--4 {
+        margin: -22px;
+        padding: rem(100) rem(160) rem(90);
+
+        > .col {
+            padding: rem(22);
+
+            @include device(ipad) {
+                padding: 0 0 rem(30);
+
+                &:last-of-type {
+                    padding: 0;
+                }
+            }
+        }
+
+        .row {
+            display: flex;
+            height: 100%;
+
+            .dynamic_callout_container > * {
+                color: color(white);
+            }
+
+            .col--l {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: rem(45);
+                background: url(/assets/graphics/event-details-form-bg.svg);
+                @include mask-blue;
+            }
+
+            .col--r {
+
+                @media all and (max-width: 495px) {
+                    height: rem(250);
+                }
+            }
+        }
+
+        @include device(ipad) {
+            margin: 0;
+            padding: rem(30);
+        }
+    }
+
+    &--5 {
+        padding: 0 0 rem(110);
+
+        > .col--l {
+            @include responsive(height, rem(250), laptop);
+        }
+
+        > .col--r {
+            padding: rem(133) rem(165) rem(85) rem(100);
+            background: #F1F1F1 url(/assets/graphics/elbow-join-flip.svg) 50% / cover;
+
+            .row {
+                margin: -50px;
+
+                .col {
+                    padding: rem(50);
+
+                    @include device(tablet) {
+                        padding: 0 0 rem(30);
+
+                        &:last-of-type {
+                            padding: 0;
+                        }
+                    }
+                }
+
+                @include device(tablet) {
+                    display: block;
+                    margin: 0;
+                }
+            }
+
+            .content-card .dynamic_callout_container {
+                background: color(white);
+            }
+
+            @include responsive(padding, rem(30), ipad);
+        }
+    }
+}

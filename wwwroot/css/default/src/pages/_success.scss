@@ -1,0 +1,9 @@
+﻿@import "../helpers/_mixins";
+
+.template--payment-success {
+    .button {
+        margin: 0 spacing(xxs) 0 0;
+
+        @include responsive(margin, spacing(xxs) 0 0, phone);
+    }
+}

@@ -1,0 +1,12 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Payment 
+\***************/
+
+.template--payment {
+    .container {
+        padding: 0 25px;
+    }
+}

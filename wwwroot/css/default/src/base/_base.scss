@@ -1,0 +1,477 @@
+﻿@import "../helpers/_functions.scss";
+@import "../helpers/_variables";
+@import "../helpers/_mixins";
+
+/***************\
+   Base
+\***************/
+
+body {
+    font-family: $font-family-base, Arial;
+    background: color(off-white);
+}
+
+section {
+    padding: rem(40) 0;
+
+    &.container {
+        margin: 0;
+        max-width: initial;
+
+        > .umb-block-grid__area-container {
+            @media all and (min-width: 1200px) {
+                margin: 0 auto;
+                padding-right: rem(15);
+                padding-left: rem(15);
+                max-width: 1630px;
+            }
+        }
+    }
+
+    &.no-gap > .umb-block-grid__area-container {
+        gap: 0;
+    }
+
+    @media all and (min-width: 1400px) {
+        padding: rem(60) 0;
+    }
+}
+
+.site-container {
+    overflow-x: hidden;
+}
+
+.page-content {
+    padding: rem(125) 0 0;
+
+    @include responsive(padding, rem(65) 0 0, laptop);
+}
+
+.sidebar {
+    width: 500px;
+    background-color: color(grey-200);
+
+    &-inner {
+        padding: 0 75px 3rem;
+    }
+
+    .second_level_nav {
+
+        ul > li:not(.selected) {
+            display: none;
+        }
+
+        .selected {
+            .second_level_nav, .second_level_nav ul, .second_level_nav ul li {
+                display: block;
+            }
+
+            li {
+                margin: 0;
+            }
+
+            a {
+                display: block;
+                position: relative;
+                border-bottom: 1px solid color(border);
+                padding: 0 0 rem(25);
+                @include font(rem(30), rem(18), weight(bold), 1, color(black));
+                transition: $trans--fast;
+            }
+
+            > a::before {
+                content: "";
+                position: absolute;
+                top: rem(3);
+                left: rem(-20);
+                width: 7px;
+                height: 11px;
+                background: url(/assets/icons/chevron-sidebar.svg) 50% / cover;
+            }
+
+            > a, a:hover {
+                color: color(primary);
+            }
+        }
+    }
+
+    @include responsive(width, 100%, laptop);
+}
+
+.site_selection {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+
+    a {
+        display: inline-block;
+        vertical-align: middle;
+        padding: 4px 12px;
+        margin: 0 2px;
+        font-size: 14px;
+        background-color: #ececec;
+        border-top: 1px solid #afafaf;
+        border-right: 1px solid #afafaf;
+        border-left: 1px solid #afafaf;
+    }
+}
+
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 525px;
+    padding: 50px 20px;
+    transition: all .3s;
+    transform: scale(0) translate(-50%,-50%);
+    transform-origin: 0 0;
+    z-index: 9999;
+
+    &__close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    &__title {
+        position: relative;
+
+        &::before {
+            margin: 0;
+            width: 70px;
+            content: "\E002";
+            display: inline-block;
+            text-align: center;
+            font-family: Material Icons;
+            font-size: 26px;
+        }
+    }
+
+    &__text {
+        padding-left: 70px;
+    }
+
+    &__buttons {
+        text-align: right;
+    }
+}
+
+.content {
+    ul, ol {
+        margin: 0 0 rem(20);
+
+        li {
+            margin: 0;
+            list-style: disc;
+            list-style-position: inside;
+            color: inherit;
+        }
+    }
+}
+
+.js--bg-image {
+    background: color(secondary) 50% / cover;
+}
+
+.img-parent {
+    margin: 0;
+}
+
+span.label {
+    display: inline-block;
+    padding: rem(10) rem(12);
+    @include font(rem(50), font(xs), weight(bold), 1, color(primary));
+    text-transform: uppercase;
+}
+
+.bg {
+    &-grey-100 {
+        background: color(grey-100) !important;
+    }
+
+    &-white {
+        background: color(white) !important;
+
+        > * {
+            color: color(black);
+        }
+    }
+
+    &-app-primary {
+        background: color(primary) !important;
+    }
+
+    &-app-secondary {
+        background: color(secondary) !important;
+    }
+
+    &-grey-300 {
+        background: color(grey-300) !important;
+    }
+
+    &-alt-primary {
+        background: color(alt-primary) !important;
+    }
+
+    &-grey-400 {
+        background: color(grey-400) !important;
+    }
+
+    &-black {
+        background: color(black) !important;
+
+        > * {
+            color: color(white);
+        }
+    }
+
+    &-blue {
+        background-color: color(primary);
+
+        > * {
+            color: color(white);
+        }
+    }
+
+    &-dark-blue {
+        background-color: #3666AC;
+
+        > * {
+            color: color(white);
+        }
+    }
+
+    &-green {
+        background-color: color(mask-green);
+
+        > * {
+            color: color(white);
+        }
+    }
+
+    &-grey {
+        background-color: color(grey);
+
+        > * {
+            color: color(black);
+        }
+    }
+}
+
+.text {
+    &-black {
+        color: color(black) !important;
+    }
+
+    &-grey {
+        color: color(grey-100) !important;
+    }
+
+    &-grey-300 {
+        color: color(grey-300) !important;
+    }
+
+    &-app-primary {
+        color: color(primary) !important;
+    }
+
+    &-app-secondary {
+        color: color(secondary) !important;
+    }
+
+    &-primary {
+        color: color(primary) !important;
+    }
+}
+
+.form {
+    flex: 1;
+
+    &-wrapper {
+        padding: rem(50) rem(40);
+    }
+
+    iframe {
+        border: 0;
+        width: 100%;
+    }
+
+    &-contact, &-conference, &-membership {
+        iframe {
+            min-height: 810px;
+        }
+    }
+
+    &-training iframe {
+        min-height: 845px;
+    }
+
+    &-newsletter iframe {
+        min-height: 740px;
+    }
+}
+
+.max-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &-2 {
+        -webkit-line-clamp: 2;
+        min-height: 68px;
+        max-height: 68px;
+    }
+
+    &-3 {
+        -webkit-line-clamp: 2;
+        min-height: 102px;
+        max-height: 102px;
+    }
+}
+
+.image {
+    max-width: 100%;
+}
+
+.umb-block-grid__area .umb-block-grid__layout-container > .umb-block-grid__layout-item {
+    margin: rem(35) 0 0;
+
+    &:first-child {
+        margin: 0;
+    }
+}
+
+/*.jobs-standard {
+    // Target the left block area
+    .umb-block-grid__area[data-area-alias="leftBlock"] {
+        background-color: #003366; // or your desired blue
+        color: #fff; // optional, makes text readable
+        // RichText block styles (the "Submit a Job Posting" text)
+       
+        // Standard content below the rich text
+        .standard-content {
+            margin-top: 0; // remove any extra spacing
+        }
+        // If the spacing comes from the wrapper div
+        .umb-block-grid__layout-item[data-content-element-type-alias="Standard"] {
+            margin-top: 0;
+        }
+    }
+
+    .umb-block-grid__area .umb-block-grid__layout-container > .umb-block-grid__layout-item {
+        margin: 0;
+    }
+}
+*/
+
+
+
+.jobs-standard {
+    // === LEFT BLOCK ===
+    .umb-block-grid__area[data-area-alias="leftBlock"] {
+        background-color: #fff;
+        color: #fff;
+        border-radius: 0 0 8px 8px;
+        // Rich Text Block
+        .umb-block-grid__layout-item[data-content-element-type-alias="richTextBlock"] {
+            h2 {
+                padding: 0 2.5rem;
+                margin: 0;
+                font-size: 34px;
+                line-height: 40px;
+            }
+
+            p {
+                color: #b3d9ff;
+            }
+        }
+        // Standard Component
+        .umb-block-grid__layout-item[data-content-element-type-alias="standardComponent"] {
+            margin-top: 0;
+
+            .standard-content {
+                margin-top: 0;
+                color: #333;
+
+                h3 {
+                    font-size: 26px;
+                    line-height: 42px;
+                }
+
+                p {
+                    color: #555;
+                    line-height: 1.6;
+                }
+
+                &-body {
+                    border-radius: 0 0 8px 8px;
+                }
+
+                .button-parent {
+                    border-top: 1px solid #ddd; // light gray line
+                    padding-top: 2.5rem; // space between border and button
+                    margin-top: 2.5rem; // space from previous paragraph
+                }
+            }
+        }
+    }
+    // === RIGHT BLOCK ===
+    .umb-block-grid__area[data-area-alias="rightBlock"] {
+        background-color: #fff;
+        border-radius: 0 0 8px 8px;
+
+
+
+        .umb-block-grid__layout-item[data-content-element-type-alias="richTextBlock"] {
+            h2 {
+                padding: 0 2.5rem;
+                margin: 0;
+                font-size: 34px;
+                line-height: 40px;
+            }
+
+            p {
+                color: #b3d9ff;
+            }
+        }
+        // Standard Component
+        .umb-block-grid__layout-item[data-content-element-type-alias="standardComponent"] {
+            margin-top: 0;
+
+            .standard-content {
+                margin-top: 0;
+                color: #333;
+
+                h3 {
+                    font-size: 26px;
+                    line-height: 42px;
+                }
+
+                p {
+                    color: #555;
+                    line-height: 1.6;
+                }
+
+                &-body {
+                    border-radius: 0 0 8px 8px;
+                }
+
+                .button-parent {
+                    border-top: 1px solid #ddd; // light gray line
+                    padding-top: 2.5rem; // space between border and button
+                    margin-top: 2.5rem; // space from previous paragraph
+                }
+            }
+        }
+    }
+}
+
+
+.br-8{
+    border-radius: 8px 8px 0 0;
+}

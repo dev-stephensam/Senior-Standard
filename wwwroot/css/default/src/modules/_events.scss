@@ -1,0 +1,1692 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Events
+\***************/
+
+.search-events {
+    display: flex;
+
+    .input-group {
+        display: flex;
+
+        > div {
+            flex: 1;
+            outline: none;
+
+            > * {
+                border: 0;
+                width: 100%;
+            }
+
+            @media all and (max-width: 1200px) {
+                margin: 0 0 spacing(xxs);
+            }
+        }
+    }
+
+    input, select {
+
+        @media all and (max-width: 1200px) {
+            margin: 0;
+            padding: 0 0 spacing(xxs);
+        }
+    }
+
+    .tags::before {
+        content: "OR";
+        display: flex;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        height: 42px;
+        transform: translateY(-50%);
+        font-weight: weight(bold);
+        background: color(white);
+
+        @media all and (max-width: 1200px) {
+            display: none;
+        }
+    }
+}
+
+//listings
+.events {
+    .banner__text {
+        @include device(ipad) {
+            margin: 0 0 spacing(xxs);
+        }
+    }
+
+    .featured .module-callout .module-item-body {
+        background: none;
+    }
+
+    .module-item {
+        border: 0;
+        margin: 0 0 rem(50);
+        padding: 0 rem(16.5) rem(50);
+
+        &s {
+            margin: 0 rem(-16.5);
+
+            @include responsive(margin, 0, phone)
+        }
+
+        &-date {
+            line-height: 1;
+        }
+
+        &-content {
+
+            p:not(.module-item-date) {
+                display: none;
+            }
+        }
+
+        &-title {
+            font-size: rem(18);
+        }
+
+        @include device(phone) {
+            margin: 0 0 rem(30);
+            padding: 0;
+        }
+    }
+
+    .module-listings {
+        .module-item {
+            &-head {
+                margin: 0 0 rem(30);
+
+                img {
+                    width: 100%;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+
+    .table-parent {
+        @include responsive(overflow-x, scroll, tablet);
+    }
+}
+
+//detail
+.events .module-detail {
+    margin-top: rem(-60);
+    padding: rem(110) 0 0;
+    background: color(off-white-alt) url(/assets/graphics/grey-striped-bg.svg) 50% / cover;
+
+    &.conference .option-price { //temp
+        display: none;
+    }
+
+    > .button {
+        top: rem(40);
+        right: rem(75);
+    }
+
+    > .button.button-book {
+        top: 0;
+        right: 0;
+        left: 0;
+        padding: 30px;
+        background: #4572B3;
+        z-index: 10;
+
+        p {
+            @include pseudo();
+            padding: 0 0 0 rem(40);
+            @include font(0, $base-font--size, weight(bold), 21px, color(white));
+
+            &::before {
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                width: 20px;
+                height: 20px;
+                background: url(/assets/icons/event-book.svg) 50% / cover;
+            }
+        }
+    }
+
+    &-section {
+        border-bottom: 1px solid color(border);
+        margin: 0 0 rem(60);
+        padding: 0 0 rem(12);
+
+        h2 {
+            @include font(rem(24), font(l), weight(bold), 42px, color(black));
+        }
+
+        p {
+            line-height: 35px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+
+            iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+        }
+
+        > .dynamic_callout_container > *:last-child, > *:last-child {
+            margin: 0;
+        }
+
+        > *:last-child hr {
+            margin-bottom: 0;
+        }
+
+        .row {
+            margin: rem(-17.5);
+        }
+
+        .event-item {
+            padding: rem(17.5);
+
+            &-inner:hover {
+                .event-item-bgimage {
+                    transform: scale(1.1);
+                }
+            }
+
+            &-head {
+                overflow: hidden;
+            }
+
+            &-bgimage {
+                min-height: rem(222);
+                background: color(secondary) 50% / cover;
+                transition: $trans--fast;
+            }
+
+            &-body {
+                padding: rem(60) rem(35) rem(40);
+            }
+
+            h6 {
+                margin: 0 0 rem(20);
+            }
+
+            label {
+                @include font(0, font(xs), weight(regular), $base-font--line-height, color(grey-200));
+            }
+        }
+
+        .button-parent {
+            margin: 0 0 rem(30);
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .main-content {
+        padding: 0 rem(40);
+
+        &-container {
+            margin: 0 auto;
+            max-width: 960px;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .img {
+
+            &_left {
+                float: left;
+                margin: 0 rem(40) rem(40) 0;
+            }
+
+            &_right {
+                float: right;
+                margin: 0 0 rem(40) rem(40);
+            }
+
+            &-parent {
+                margin: 0 0 spacing(xxxl);
+            }
+        }
+
+
+        ul, ol {
+            margin: 0 0 spacing(m);
+            counter-reset: counter;
+
+            li {
+                padding: 0 0 0 spacing(s);
+                list-style: none;
+                @include pseudo();
+                @include font(spacing(s), $base-font--size, $base-font--weight, $base-font--line-height, color(grey-200));
+
+                &::before {
+                    left: 0;
+                }
+
+                &:last-of-type {
+                    margin: 0;
+                }
+            }
+        }
+
+        ul li::before {
+            border-radius: 50%;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            background: color(primary);
+        }
+
+        ol li::before {
+            counter-increment: counter;
+            content: counter(counter) ".";
+            color: color(primary);
+        }
+
+        table {
+            td {
+                @include device(phone) {
+                    display: block;
+                    padding: 0;
+                    width: 100% !important;
+                }
+            }
+        }
+
+        .speakers, .sponsors {
+            margin: 0 rem(-16.5);
+
+            .module-item {
+                &-bgimage {
+                    height: rem(222);
+                    min-height: initial;
+                }
+
+                &-body {
+                    padding: rem(47) rem(35) rem(28) !important;
+                    background: none;
+                }
+
+                @include responsive(width, 50%, tablet);
+
+                @include device(phone) {
+                    padding: 0 !important;
+                    width: 100% !important;
+                }
+            }
+
+            @include responsive(margin, 0, phone);
+        }
+
+        .related-events, #related_events_tags {
+
+            .label {
+                @include font(rem(60), font(l), weight(bold), 42px, color(black));
+            }
+
+            .featured {
+                background: none;
+
+                .module-item {
+                    &-inner {
+                        flex-direction: column;
+                    }
+
+                    &-head {
+                        margin: 0;
+                        width: 100%;
+                    }
+
+                    &-cat {
+                        display: block;
+                    }
+
+                    &-title {
+                        @include font(rem(18), $base-font--size, weight(bold), 24px, color(black));
+                    }
+
+                    &-content {
+                        .label, p:not(.module-item-date) {
+                            display: none !important;
+                        }
+                    }
+
+                    &-date {
+                        margin: 0 !important;
+                    }
+                }
+            }
+
+            .module-callout {
+                margin: 0 rem(-16.5);
+
+                @include responsive(margin, 0, phone);
+            }
+
+            .module-item {
+                &-bgimage {
+                    height: rem(222) !important;
+                    min-height: initial;
+                }
+
+                &-body {
+                    padding: rem(47) 0 rem(28) !important;
+                    background: none;
+                }
+
+                @include responsive(width, 50%, tablet);
+
+                @include device(phone) {
+                    padding: 0 !important;
+                    width: 100% !important;
+                }
+            }
+
+            .button {
+                display: none;
+            }
+        }
+
+        .webinar {
+            margin: 0 0 rem(70);
+
+            .featured-webinar {
+                padding: 0;
+                background: none;
+
+                &__bg-group {
+                    margin: 0;
+                }
+
+                &__text {
+                    border-bottom: 1px solid color(border);
+                    padding: rem(70) 0 rem(60) !important;
+                }
+            }
+        }
+
+        @include device(phone) {
+            padding: 0;
+        }
+    }
+
+    &-cta {
+        margin: 0 0 rem(50);
+        padding: rem(50) 0;
+        background: url(/assets/graphics/training-cta-bg.svg);
+        @include mask-bg;
+
+        * {
+            color: color(white) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 rem(25);
+        }
+
+        li::before {
+            background: color(white) !important;
+        }
+
+        .main-content-container > *:last-child {
+            margin: 0;
+        }
+
+        .button {
+            margin: spacing(xs) 0 0;
+
+            &:first-of-type {
+                margin: 0;
+            }
+        }
+
+        @include device(phone) {
+            margin: 0 0 spacing(m);
+            padding: rem(30);
+        }
+    }
+
+    .CarouselWidget {
+        margin: 0 0 rem(50);
+
+        @include responsive(margin, 0 0 rem(30), phone);
+    }
+
+    .share-links {
+        margin: 0 0 spacing(l);
+    }
+
+    .sidebar {
+        width: 625px !important;
+        z-index: 1;
+
+        &-inner {
+            padding: 0;
+        }
+
+        @media all and (max-width: 1200px) {
+            width: 100% !important;
+        }
+    }
+
+    &-occurences .module-detail-summary, .module-detail-form, &-contact {
+        padding: rem(50) rem(160) rem(50) rem(85);
+
+        @media all and (max-width: 1200px) {
+            padding: rem(30);
+        }
+    }
+
+    &-occurences {
+
+        .heading {
+            border-bottom: 1px solid color(white);
+            padding: rem(40) rem(85);
+
+            > * {
+                @include pseudo();
+                padding: 0 0 0 rem(40);
+                @include font(0, $base-font--size, weight(bold), 21px, color(white));
+
+                &::before {
+                    top: 50%;
+                    left: 0;
+                    transform: translateY(-50%);
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+
+            &-book *::before {
+                background: url(/assets/icons/event-book.svg) 50% / cover;
+            }
+
+            &-login *::before {
+                background: url(/assets/icons/events-login.svg) 50% / cover;
+            }
+
+            &:nth-child(1) {
+                background: #4E80C9;
+            }
+
+            &:nth-child(2) {
+                background: #4572B3;
+            }
+
+            &:nth-child(3) {
+                background: #406AA7;
+            }
+
+            @include responsive(padding, rem(30), ipad);
+        }
+
+        .module-detail-summary {
+            > h1, > h2, > h3, > h4, > h5, > h6 {
+                border-bottom: 1px solid color(border);
+                padding: 0 0 rem(30);
+                @include font(rem(40), 21px, weight(bold), 1, color(black));
+            }
+
+            .option {
+                border-bottom: 1px solid color(border);
+                margin: 0 0 rem(40);
+                padding: 0 0 rem(35);
+
+                p {
+                    margin: 0 0 rem(45);
+                    font-size: $base-font--size;
+                    line-height: 30px;
+                    color: color(grey-200);
+                }
+
+                &-date, &-price {
+                    font-weight: weight(medium);
+                    color: color(black) !important;
+                }
+
+                .ticket {
+                    &_name {
+                        font-weight: weight(700);
+                        color: color(black);
+
+                        &::after {
+                            content: ": ";
+                        }
+                    }
+
+                    &_description {
+                        display: none;
+                    }
+                }
+
+                &-deadline {
+                    margin: 0 0 rem(30);
+                }
+
+                &:last-of-type {
+                    border: 0;
+                    margin: 0;
+                    padding: 0;
+                }
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media all and (max-width: 1200px) {
+            display: block !important;
+        }
+    }
+
+    .countdown {
+        display: flex;
+
+        > div {
+            width: 25%;
+            text-align: center;
+
+            &:last-of-type .countdown__number {
+                border: 0;
+            }
+        }
+
+        &__number {
+            display: block;
+            border-right: 1px solid #E8E8E8;
+            @include font(rem(5), font(l), weight(bold), 1, color(primary));
+        }
+
+        &__text {
+            @include font(0, 12px, weight(regular), 1, color(brown4));
+            text-transform: uppercase;
+        }
+    }
+
+    &-contact, .module-detail-form {
+        iframe {
+            border: 0;
+            width: 100%;
+        }
+    }
+
+    &-contact {
+        background: url(/assets/graphics/search-result-form.svg);
+        @include mask-blue;
+    }
+
+    @media all and (max-width: 1300px) {
+        margin: 0;
+        padding: rem(110) rem(30) rem(30);
+    }
+}
+
+//detail training
+.events .module-detail-occurences .module-detail-summary.training-summary {
+
+    > h1, > h2, > h3, > h4, > h5, > h6 {
+        border: 0;
+        margin: 0 0 rem(20);
+        padding: 0;
+    }
+
+    .options h5 {
+        @include font(rem(40), 21px, weight(bold), 1, color(black));
+    }
+
+    .option {
+        border-bottom: 1px solid color(border) !important;
+        margin: 0 0 rem(20);
+        padding: 0 0 rem(20);
+
+        h4 {
+            @include font(rem(5), 21px, weight(bold), 28px, color(black));
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .book_button_cont .button {
+
+            &.book_button:hover {
+                background: darken(#4E80C9, 10%);
+            }
+
+            &.archived {
+                background: color(alt-primary);
+            }
+        }
+
+        &:last-of-type {
+            margin: 0;
+        }
+    }
+
+    &.notes .option h4 {
+        margin: 0 0 rem(25);
+    }
+}
+
+//detail training packages
+.events .module-detail-trainingpackage {
+
+    .courses {
+        .content {
+            hr, .su-divider {
+                display: none;
+            }
+        }
+
+        .button-parent {
+            margin: 0 0 30px;
+        }
+    }
+
+    .module-detail-summary > h5 {
+        border: 0;
+        padding: 0;
+    }
+
+    .classes-online {
+
+        hr:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .actions {
+            padding: 25px 25px 0;
+            background-color: color(off-white);
+
+            a {
+                display: inline-block;
+                margin: 0 40px 0 0;
+                padding: 0 0 spacing(s);
+                @include font(0, 18px, weight(bold), 1, color(black));
+                cursor: pointer;
+
+                &.active {
+                    &::before, &::after {
+                        content: "";
+                        position: absolute;
+                        right: 0;
+                        left: 0;
+                        height: 3px;
+                    }
+
+                    &::before {
+                        bottom: 5px;
+                        background-color: color(primary);
+                    }
+
+                    &::after {
+                        bottom: 0;
+                        background-color: color(secondary);
+                    }
+                }
+
+                &:hover {
+                    color: color(primary);
+                }
+            }
+        }
+
+        .content {
+            display: none;
+            margin: 40px 0 0;
+
+            h5 {
+                margin: 0;
+                @include font(0, 18px, weight(bold), 30px, color(black));
+            }
+
+            .occurences {
+                margin: 18px 0 0;
+
+                p {
+                    margin: 10px 0 0;
+                    @include font(0, font(s), weight(regular), 30px, color(grey-200));
+                    text-wrap: nowrap;
+
+                    span {
+                        text-transform: uppercase;
+                    }
+
+                    &:first-child {
+                        margin: 0;
+                    }
+                }
+
+                .inaccessible {
+                    color: #BFBFBF;
+                }
+            }
+        }
+    }
+}
+
+//booking
+.events .events-book {
+
+    .events-book-wizard {
+        padding: rem(110) rem(160) rem(50);
+        background: color(off-white-alt) url(/assets/graphics/grey-striped-bg.svg) no-repeat;
+
+        @include device(laptop) {
+            padding: rem(90) rem(40) rem(40);
+        }
+
+        @include device(tablet) {
+            padding: rem(40) spacing(s);
+        }
+    }
+
+    .row-login {
+        margin: 0 0 rem(82);
+        padding: 0 !important;
+        background: none;
+
+        h1 {
+            @include font(0, 24px, weight(bold), 1, color(black));
+        }
+
+        label {
+            margin: 0 0 rem(6);
+        }
+
+        input, select {
+            min-height: 44px;
+        }
+
+        .accordion-header {
+            padding: rem(25) rem(60) rem(25) rem(30);
+            background-color: color(primary);
+            @include font(0, 24px, weight(bold), 1, color(white));
+
+            &::after {
+                background-image: url("/assets/icons/chevron-nav--white.svg");
+            }
+
+            @include device(tablet) {
+                padding: rem(20) rem(60) rem(20) rem(20);
+                @include font(0, 16px, weight(bold), 1, color(white));
+            }
+        }
+
+        .accordion-content {
+            padding: rem(70) rem(114) rem(85) rem(100);
+
+            @include responsive(padding, rem(20), tablet)
+        }
+
+        .login-register {
+            display: flex;
+
+            @include responsive(display, block, laptop)
+        }
+
+        .login, .register, .col-inner {
+            padding: 0;
+        }
+
+        .login {
+            border-right: 1px solid #BFBFBF;
+            padding-right: rem(90);
+            width: 380px;
+            box-sizing: content-box;
+
+            &-reset {
+                margin-top: rem(30);
+
+                a {
+                    color: color(brown3);
+                }
+            }
+
+            table {
+                height: 100%;
+
+                tr td > div {
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                }
+            }
+
+            .col-inner {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                margin: rem(45) 0 0;
+
+                @include responsive(padding, 0, tablet);
+            }
+
+            .buttons {
+                margin: auto 0 0;
+
+                .button {
+                    @include responsive(margin, 0, tablet);
+                }
+
+                label {
+                    margin: 0;
+                }
+            }
+
+            @include device(laptop) {
+                border: 0;
+                border-bottom: 1px solid #BFBFBF;
+                padding: 0;
+                padding-bottom: rem(45);
+                width: 100%;
+            }
+        }
+
+        .register {
+            padding-left: rem(90);
+            max-width: 915px;
+            flex: 1;
+
+            .col-inner {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: row;
+                margin: 37px -32.5px -16px;
+
+                @include device(tablet) {
+                    display: block;
+                    margin: 0;
+                }
+
+                @include responsive(padding, 0, tablet);
+            }
+
+            .form_field {
+                margin: 0;
+                padding: rem(8) rem(32.5);
+                width: 50%;
+
+                @include device(tablet) {
+                    padding: rem(8) 0 0;
+                    width: 100%;
+                }
+            }
+
+            .button {
+                margin: rem(45) 0 rem(16) rem(32.5);
+
+                @include responsive(margin, rem(30) 0 0 rem(32.5), laptop);
+                @include responsive(margin, rem(30) 0 0, tablet);
+            }
+
+            .info-text {
+                display: none;
+            }
+
+            @include device(laptop) {
+                padding: rem(40) 0 0;
+                max-width: initial;
+            }
+        }
+
+        @include responsive(margin, 0 0 rem(40), tablet);
+    }
+
+    .wizard {
+        margin: 0;
+        padding: 0 !important;
+        background: none;
+    }
+
+    #senior-events-wizard-errors {
+        padding: spacing(s) rem(28);
+
+        @include responsive(padding, spacing(s), tablet);
+    }
+
+    .steps {
+        padding: 10px 10px 0;
+        background: color(white);
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            border: 0;
+            margin: 0;
+            padding: 0;
+
+            li {
+                list-style: none;
+
+                .current-info, .number, &::before {
+                    display: none;
+                }
+
+                a {
+                    display: inline-block;
+                    padding: rem(17) rem(18);
+                    border-top-left-radius: 5px;
+                    border-top-right-radius: 5px;
+                    @include font(0, $base-font--size, weight(bold), 1, color(black));
+                    cursor: pointer;
+
+                    @include device(tablet) {
+                        padding: 0 0 spacing(s);
+                        width: 100%;
+                        color: #919191;
+                    }
+                }
+
+                &.current a {
+                    position: relative;
+                    color: color(primary);
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: 0;
+                        left: 50%;
+                        -webkit-transform: translateX(-50%);
+                        -ms-transform: translateX(-50%);
+                        transform: translateX(-50%);
+                        height: 3px;
+                        width: 75%;
+                        background: color(primary);
+                    }
+
+                    @include device(tablet) {
+                        color: color(black);
+
+                        &::before, &::after {
+                            content: "";
+                            position: absolute;
+                            width: 100%;
+                            height: 3px;
+                        }
+
+                        &::before {
+                            bottom: 5px;
+                            background-color: color(primary);
+                        }
+
+                        &::after {
+                            bottom: 0;
+                            background-color: color(secondary);
+                        }
+                    }
+                }
+
+                @include device(tablet) {
+                    display: block;
+                    border-radius: 0;
+                    margin: spacing(xs) 0 0;
+                    width: 100%;
+
+                    &:first-of-type {
+                        margin: 0;
+                    }
+                }
+            }
+
+            @include device(tablet) {
+                padding: spacing(s);
+                background-color: color(off-white);
+            }
+        }
+
+        @include responsive(padding, spacing(s), tablet);
+    }
+
+    .content {
+        padding: 0 rem(28) rem(28);
+        background: color(white);
+
+        @include responsive(padding, spacing(s), tablet);
+    }
+
+    h2 {
+        @include font(rem(45), font(m), weight(bold), $base-font--line-height, color(black));
+    }
+
+    h3.title {
+        display: none;
+    }
+
+    .accordion {
+        border: 0;
+
+        &-header {
+            border: 0;
+            background-color: transparent;
+            color: inherit;
+        }
+
+        h4 {
+            margin-bottom: 70px;
+            font-size: 20px;
+            color: color(black);
+        }
+    }
+
+    .ticket-type {
+        border-top: 1px solid rgba(0, 0, 0, .3);
+        min-height: 92px;
+
+        &__cost {
+            @include font(0, font(m), weight(bold), 1, color(black));
+
+            @include device(phone) {
+                margin: spacing(s) 0 !important;
+                text-align: left !important;
+            }
+        }
+
+        &__qty {
+            border-left: 1px solid color(primary);
+
+            select {
+                border: 1px solid !important;
+                width: 80px;
+                border: 0;
+                padding: 12px 7px;
+
+                &:not(:disabled) {
+                    border-color: color(primary) !important;
+                }
+            }
+
+            @include responsive(border, 0, phone);
+        }
+
+        &__name {
+            .member {
+                color: color(primary);
+            }
+
+            .non-member {
+                color: color(secondary);
+            }
+        }
+
+        &:last-of-type {
+            border-bottom: 1px solid rgba(0, 0, 0, .3);
+
+            @include responsive(border-bottom, 0, tablet);
+        }
+
+        @include device(phone) {
+            display: block;
+            margin: spacing(xxs) 0 0;
+
+            &:first-of-type {
+                margin: 0;
+            }
+        }
+    }
+
+    .form-group {
+
+        label {
+            min-width: 170px;
+            max-width: 170px;
+        }
+
+        input, select {
+            font-family: inherit;
+            background: color(white);
+            color: color(black);
+
+            &::placeholder {
+                color: color(black);
+            }
+        }
+    }
+
+    table {
+        thead {
+            background: color(primary);
+            color: color(white);
+
+            th {
+                border-top: 0;
+            }
+        }
+
+        th, td {
+            border-color: rgba(0, 0, 0, .3);
+        }
+    }
+
+    .actions {
+        margin: rem(70) 0 0;
+
+        ul {
+            margin: 0;
+            padding: 0;
+
+            li {
+                margin: 0 spacing(xxs) 0 0;
+                display: inline-block;
+
+                &::before {
+                    display: none;
+                }
+
+                @include device(phone) {
+                    margin: spacing(xxs) 0 0;
+                    width: 100%;
+                }
+            }
+        }
+
+        ul li a, button {
+            border: 0;
+            background: color(primary);
+            color: color(white);
+            font-weight: 700;
+            padding: 4px 16px;
+            line-height: 1.5;
+            border-radius: .2rem;
+            display: inline-block;
+            font-size: 20px;
+            text-align: center;
+            vertical-align: middle;
+            cursor: pointer;
+            transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+
+            &:hover {
+                background-color: darken(color(primary), 5%);
+            }
+        }
+    }
+
+    .form-large label {
+        max-width: initial;
+    }
+
+    #payment-slide {
+        table {
+            thead {
+                background-color: color(primary2);
+            }
+
+            th, td {
+                @include font(0, 18px, weight(regular), 1, color(grey-200));
+            }
+
+            th {
+                padding: 25px 30px;
+                color: color(white);
+            }
+
+            td {
+                border: 0;
+                border-bottom: 1px solid #BFBFBF;
+                padding: 30px;
+
+                strong {
+                    font-weight: weight(bold);
+                    color: color(black);
+                }
+
+                p {
+                    @include font(0, 16px, weight(regular), 1, color(grey-200));
+                }
+            }
+        }
+    }
+}
+
+//booking training packages
+.events .events-book-trainingpackages {
+
+    #senior-events-wizard-errors {
+        padding-right: rem(85);
+        padding-left: rem(85);
+    }
+
+    .wizard {
+
+        .steps {
+            padding: rem(80) rem(85) 0;
+
+            ul {
+                padding: rem(25) rem(25) 0;
+                width: 100%;
+                background-color: color(off-white);
+
+                @include responsive(padding, spacing(s), tablet);
+            }
+
+            ul li {
+                margin: 0;
+
+                &:first-of-type {
+                    @include responsive(margin, 0, tablet);
+                }
+
+                &.current a {
+                    color: color(black);
+
+                    &::before, &::after {
+                        content: "";
+                        position: absolute;
+                        width: 100%;
+                        height: 3px;
+                    }
+
+                    &::before {
+                        bottom: 5px;
+                        background-color: color(primary);
+                    }
+
+                    &::after {
+                        bottom: 0;
+                        background-color: color(secondary);
+                    }
+
+                    @include responsive(color, color(black), tablet);
+                }
+
+                @include responsive(margin-top, spacing(xs), tablet);
+            }
+
+            ul li a {
+                margin: 0 70px 0 0;
+                padding: 0 0 20px;
+                @include font(0, 18px, weight(bold), 1, #919191);
+
+                @include responsive(font-size, font(s), tablet);
+            }
+
+            @include device(tablet) {
+                padding: spacing(s);
+                background-color: color(white) !important;
+            }
+        }
+
+        .content {
+            padding: 75px 85px 85px;
+
+            @include responsive(padding, spacing(s), tablet);
+        }
+
+        .actions ul li {
+            a, button {
+                border-radius: 50px;
+                padding: 10px spacing(m);
+                @include font(0, 14px, weight(regular), 1, color(white));
+                background-color: color(secondary);
+            }
+        }
+
+        .heading {
+            margin: 0 0 spacing(xl);
+
+            h2 {
+                @include font(0, font(l), weight(bold), 42px, color(black));
+
+                @include device(tablet) {
+                    font-size: 25px;
+                    line-height: 30px;
+                }
+            }
+
+            .button {
+                padding: 10px 25px;
+                @include font(0, font(xs), weight(regular), 1, color(primary));
+                background-color: color(off-white);
+
+                &:hover {
+                    background-color: color(primary);
+                    color: color(white);
+                }
+
+                @include responsive(margin, spacing(xs) 0 0, tablet)
+            }
+
+            @include responsive(margin, 0 0 spacing(s), tablet);
+        }
+
+        .accordion {
+            &-header {
+                border-top: 1px solid #BFBFBF;
+                @include font(0, 16px, weight(bold), 1, color(black));
+
+                &::after {
+                    width: 14px;
+                    height: 14px;
+                    background-image: url('/assets/icons/accordion-plus.svg');
+                    transform: translateY(-50%);
+                }
+
+                @media all and (min-width: 992px) {
+                    @include font(0, 24px, weight(bold), 1, color(black));
+                }
+            }
+
+            &-content {
+                margin: 0;
+                padding: spacing(l) 20px;
+
+                p span {
+                    text-decoration: line-through;
+                }
+
+                input {
+                    width: 15px;
+                    height: 15px;
+                }
+
+                .buttons {
+                    margin: 40px 0 0;
+
+                    @media all and (min-width: 992px) {
+                        display: flex;
+                    }
+                }
+
+                .button {
+                    padding: 10px 25px;
+                    @include font(0, font(xs), weight(regular), 1, color(primary));
+                    background-color: color(off-white);
+
+                    &:hover {
+                        background-color: color(primary);
+                        color: color(white);
+                    }
+
+                    @media all and (min-width: 992px) {
+                        margin: 0 0 0 auto;
+                    }
+                }
+            }
+
+            &--open {
+                background-color: color(primary2);
+                color: color(white);
+
+                &::after {
+                    background-image: url('/assets/icons/accordion-minus.svg');
+                }
+            }
+        }
+
+        .ticket {
+            &-item {
+                border-bottom: 1px solid #DBDBDB;
+                margin: 40px 0 0;
+                padding: 0 0 40px;
+
+                &:first-child {
+                    margin: 0;
+                }
+
+                > div {
+                    margin: 15px 0 0;
+                }
+
+                label {
+                    @include font(0, font(s), weight(normal), 1, color(grey-200));
+                }
+
+                @media all and (min-width: 992px) {
+                    margin: spacing(s) 0 0;
+                    padding: 0 spacing(s) spacing(s) spacing(s);
+
+                    &:last-child {
+                        border: 0;
+                        padding-bottom: 0;
+                    }
+                }
+            }
+        }
+
+        .form-group {
+
+            label {
+                @include font(0, 16px, weight(regular), 1, color(brown3));
+            }
+
+            input, select, textarea {
+                border-radius: 0;
+                margin: spacing(xxs) 0 0;
+            }
+
+            &.error {
+                input, select, textarea {
+                    border-color: color(danger);
+                }
+            }
+        }
+
+        table {
+            thead {
+                background-color: color(primary2);
+            }
+
+            th, td {
+                @include font(0, 18px, weight(regular), 1, color(grey-200));
+            }
+
+            th {
+                padding: 25px 30px;
+                color: color(white);
+            }
+
+            td {
+                border: 0;
+                border-bottom: 1px solid #BFBFBF;
+                padding: 30px;
+
+                strong {
+                    font-weight: weight(bold);
+                    color: color(black);
+                }
+
+                p {
+                    @include font(0, 16px, weight(regular), 1, color(grey-200));
+                }
+            }
+        }
+
+        .confirm-wrapper .terms-confirmation a {
+            line-height: inherit;
+        }
+    }
+}
+
+//person
+.events-person {
+    padding: 0 rem(30);
+
+    .button-parent {
+        margin: 0 0 rem(40);
+    }
+
+    &-company {
+        border-bottom: 1px solid color(border);
+    }
+
+    &-detail > *:last-child {
+        margin: 0;
+    }
+}
+
+//callout
+.callout--events {
+    > .label {
+        @include font(rem(70), font(l), weight(bold), 40px, color(black));
+    }
+
+    .module-item-inner {
+        cursor: pointer;
+    }
+
+    .su-divider, hr, .module-item-content .button {
+        display: none;
+    }
+}
+
+//conference landing detail
+.conference-landing {
+
+    .ticket {
+        margin: 0 0 rem(10) !important;
+    }
+
+    .option-deadline {
+        margin: rem(50) 0 !important;
+    }
+
+    .conference-2025-book {
+
+        h1, h2, h3, h4, h5, h6, p strong {
+            color: color(black);
+        }
+
+        p {
+            color: color(grey-200);
+        }
+
+        ul {
+            margin: 0;
+        }
+
+        > .umb-block-grid__area-container {
+            > .umb-block-grid__area {
+                > .umb-block-grid__layout-container {
+                    display: block;
+
+                    > .umb-block-grid__layout-item {
+
+                        &:not(:first-child) {
+                            margin: rem(24) 0 0 !important;
+
+                            &[data-content-element-type-alias="twoColumnBlock"] {
+                                border-top: 1px solid #AACCFF;
+                                padding: rem(24) 0 0;
+
+                                .umb-block-grid__area:last-child {
+                                    display: flex;
+
+                                    > .umb-block-grid__layout-container {
+                                        margin: auto 0 0;
+                                    }
+                                }
+                            }
+                        }
+
+                        > section .umb-block-grid__layout-item > * {
+                            margin: rem(24) 0 0;
+
+                            &:first-child {
+                                margin: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        //
+
+        > .umb-block-grid__area-container {
+
+            > .umb-block-grid__area {
+                padding: 0;
+                background-color: transparent !important;
+
+                &:last-child > .umb-block-grid__layout-container .umb-block-grid__layout-item:last-child .umb-block-grid__area-container {
+                    display: block;
+
+                    @media all and (min-width: 1800px) {
+                        display: grid;
+                    }
+                }
+            }
+
+            @media all and (min-width: 1200px) {
+                display: block;
+            }
+
+            @media all and (min-width: 1800px) {
+                display: grid;
+                gap: 80px;
+            }
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 rem(24) !important;
+        }
+    }
+
+    .sidebar {
+
+        .module-detail-summary {
+
+            h5 {
+                margin-bottom: rem(30);
+            }
+
+            @media all and (min-width: 1200px) {
+                padding: rem(50) rem(85);
+            }
+        }
+
+        .tickets {
+            margin: 0 0 rem(30);
+
+            .option-date {
+                font-size: rem(18);
+            }
+
+            &:last-child {
+                background: red;
+                margin: 0;
+            }
+        }
+
+        ul {
+            margin: 0 0 rem(30);
+        }
+
+        li {
+            position: relative;
+            padding: 0 0 0 rem(24);
+            @include font(0, rem(16), weight(regular), 30px, color(grey-200));
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 10px;
+                left: 0;
+                border-radius: 50%;
+                width: rem(8);
+                height: rem(8);
+                background-color: color(secondary);
+            }
+
+            &:first-child {
+                margin: 0 !important;
+            }
+        }
+    }
+}

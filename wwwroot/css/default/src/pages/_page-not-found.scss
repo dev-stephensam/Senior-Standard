@@ -1,0 +1,11 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   404
+\***************/
+
+.page-not-found {
+    padding: rem(180) 8%;
+    background: color(off-white);
+}

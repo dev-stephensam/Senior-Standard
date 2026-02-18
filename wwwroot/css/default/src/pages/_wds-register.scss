@@ -1,0 +1,98 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   WDS Register
+\***************/
+
+.wds-register {
+
+    #map {
+        min-height: 400px;
+    }
+
+    .result {
+        padding: rem(110) spacing(xl) 0;
+
+        @include responsive(padding, rem(200) rem(30) 0, ipad);
+    }
+
+    .directory-item {
+
+        &-content {
+            padding: rem(30);
+        }
+
+        &-body > div {
+            @include device(phone) {
+                margin: 0 !important;
+                width: 100%;
+            }
+        }
+    }
+
+    .wds-container {
+        padding: 0 spacing(xl);
+
+        &-outro {
+            padding-bottom: spacing(xl);
+
+            @include responsive(padding-bottom, rem(30), ipad);
+        }
+
+        @include responsive(padding, 0 rem(30) rem(30), ipad);
+    }
+
+    .member-search-content {
+        margin: spacing(xl) 0 0;
+
+        @include responsive(margin, rem(30) 0 0, ipad);
+    }
+}
+
+.directory-wds {
+    padding: rem(110) spacing(xl) spacing(xl);
+
+    > .umb-block-grid__area-container {
+        display: flex;
+        gap: 0;
+
+        > .umb-block-grid__area {
+
+            .umb-block-grid__layout-container {
+                display: block;
+            }
+
+            &:first-child { 
+                flex: 1;
+            }
+
+        }
+    }
+
+    .directory-item {
+
+        &-skills span {
+            &::after {
+                content: ", ";
+            }
+
+            &:last-child::after {
+                display: none;
+            }
+        }
+
+        &-content {
+            padding: rem(30);
+        }
+
+        &-body > div {
+            @include device(phone) {
+                margin: 0 !important;
+                width: 100%;
+            }
+        }
+    }
+
+    @include responsive(padding, rem(110) rem(30) rem(30), ipad);
+}

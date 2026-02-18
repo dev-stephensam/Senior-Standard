@@ -1,0 +1,143 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Footer
+\***************/
+
+footer, .footer {
+
+    h2 {
+        width: 100%;
+        @include font(rem(50), font(l), weight(bold), 1, color(white));
+    }
+
+    .powernav {
+        &_container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        &_col {
+            padding: 0 80px 0 0;
+            width: 50%;
+
+            &:last-of-type {
+                padding: 0;
+            }
+
+            @include responsive(width, 100%, laptop);
+            @include responsive(padding, 0, phone);
+        }
+    }
+
+    p {
+        @include font(spacing(s), font(s), weight(regular), 24px, color(white));
+
+        &:last-of-type {
+            margin: 0;
+        }
+    }
+
+    a {
+        color: color(white);
+    }
+
+    ul, li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .row {
+        margin: 0;
+
+        &--1 {
+            padding: rem(50) rem(160) rem(45);
+            background: #335383;
+
+            @include responsive(padding, rem(70) rem(50) rem(50), ipad);
+            @include responsive(padding, rem(70) rem(30), phone);
+        }
+
+        &--2 {
+            padding: rem(50) rem(160) rem(45);
+            background: color(primary);
+
+            p {
+                @include font(spacing(s), font(xs), weight(regular), 1, color(white));
+
+                &:last-of-type {
+                    margin: 0;
+                }
+            }
+
+            @include responsive(padding, rem(50) rem(50) rem(45), ipad);
+            @include responsive(padding, rem(70) rem(30), phone);
+        }
+
+        @include responsive(display, block, tablet);
+    }
+
+    .col {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+
+        &--1, &--2 {
+            padding: 0 rem(90);
+        }
+
+        &--1 {
+            padding-left: 0;
+            border-right: 1px solid color(primary);
+
+            @include device(ipad) {
+                padding: 0 rem(50) 0 0;
+            }
+
+            @include device(tablet) {
+                border: 0;
+                border-bottom: 1px solid color(primary);
+                margin: 0 0 rem(50);
+                padding: 0 0 rem(50);
+            }
+        }
+
+        &--2 {
+            margin: rem(80) 0 0;
+            padding-right: 0;
+
+            @include device(laptop) {
+                .row {
+                    display: block;
+                }
+
+                .col {
+                    margin: 0 0 rem(10);
+                }
+            }
+
+            @include device(ipad) {
+                padding: 0 0 0 rem(50);
+            }
+
+            @include device(tablet) {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    }
+
+    .social {
+        margin: 35px 0 0;
+
+        ul {
+            display: flex;
+            margin: 0;
+        }
+
+        li {
+            margin: 0 10px 0 0;
+        }
+    }
+}

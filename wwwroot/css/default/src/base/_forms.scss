@@ -1,0 +1,102 @@
+﻿@import "../helpers/_functions.scss";
+@import "../helpers/_variables";
+@import "../helpers/_mixins";
+
+input, select, textarea {
+    border: 1px solid color(brown6);
+    background-color: color(white);
+
+    &.disabled {
+        border-color: #afafaf !important;
+        opacity: .6;
+    }
+}
+
+input[type=checkbox], input[type=radio] {
+    display: none;
+
+    & + label {
+        position: relative;
+        padding-left: 28px;
+        @include font(0, font(s), $base-font--weight, 1, color(black));
+        cursor: pointer;
+
+        &::before, &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: all .2s;
+        }
+
+        &::after {
+            opacity: 0;
+            transform-origin: top;
+            transform: scale(0);
+            transform-origin: center;
+        }
+    }
+
+    &:checked + label::after {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+input[type=checkbox] + label {
+    &::before, &::after {
+        width: 15px;
+        height: 15px;
+    }
+
+    &::before {
+        background: url(/assets/icons/checkbox.svg) 50%;
+    }
+
+    &::after {
+        background: url(/assets/icons/checkbox-tick.svg) 50%;
+    }
+}
+
+input[type=radio] + label {
+    &::before, &::after {
+        width: 16px;
+        height: 16px;
+    }
+
+    &::before {
+        background: url(/assets/icons/radiobox.svg) 50%;
+    }
+
+    &::after {
+        background: url(/assets/icons/radiobox-tick.svg) 50%;
+    }
+}
+
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    text-indent: 1px;
+    text-overflow: '';
+    background-image: url('/assets/logo/logos/arrow-down.svg');
+    background-position: 94%;
+    background-size: 11px 7px;
+    background-repeat: no-repeat;
+}
+
+.form_field {
+    border: 0;
+    margin: 0 0 spacing(xs);
+
+    label {
+        display: block;
+        @include font(rem(3), font(s), $base-font--weight, 1, color(brown3));
+        word-break: break-word;
+    }
+
+    input, select, textarea {
+        padding: spacing(xxs) spacing(xs);
+        width: 100%;
+        line-height: 1;
+    }
+}

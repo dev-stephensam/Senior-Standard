@@ -1,0 +1,168 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Login
+\***************/
+
+.row-login {
+    padding: rem(50) 0;
+    background: color(off-white) url('/assets/graphics/proffesional-care-bg.svg') 50% / cover;
+
+    &-container {
+        margin: 0 auto;
+        padding: 0 spacing(s);
+        max-width: 1366px;
+    }
+
+    @include responsive(padding, rem(30) 0, ipad);
+}
+
+.login, .register {
+
+    #register-form-ind, #register-form-org {
+        display: none;
+    }
+
+    .button-org {
+        background: color(primary);
+    }
+
+    table {
+        width: 100%;
+    }
+
+    .heading {
+        margin: 0 0 rem(13);
+    }
+
+    &.col {
+        border-right: 1px solid #707070;
+        padding: 0 rem(90);
+
+        &:first-of-type {
+            padding-left: 0;
+
+            @include device(ipad) {
+                border: 0;
+                margin: 0 0 spacing(s);
+                padding: 0 0 spacing(s);
+            }
+        }
+
+        &:last-of-type {
+            border: 0;
+            padding-right: 0;
+
+            @include responsive(padding, 0, ipad);
+        }
+
+        @media all and (max-width: 1370px) {
+            padding: 0 spacing(s);
+        }
+    }
+
+    .col-inner {
+        padding: rem(50);
+        background: color(white);
+
+        @include responsive(padding, rem(30), phone);
+    }
+}
+
+.login {
+    .field_cont:nth-child(2) .form_field {
+        margin: 0;
+    }
+
+    &-reset {
+        margin: spacing(xxs) 0 30px;
+
+        a {
+            line-height: 1;
+            color: color(brown3);
+            cursor: pointer;
+
+            &:hover {
+                color: color(primary);
+            }
+        }
+    }
+
+    &-failure + div {
+        @include device(phone) {
+            display: block !important;
+
+            .button {
+                margin: 0 0 spacing(xs);
+            }
+        }
+    }
+}
+
+.register .info-text {
+    @include font(0, font(xs), $base-font--weight, spacing(s), color(brown3));
+    margin: rem(45) 0 0;
+}
+
+.modal-reset-password {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: rem(40);
+    max-width: 500px;
+    background: color(white);
+    z-index: 999;
+
+    .close {
+        top: rem(20);
+        right: rem(20);
+    }
+
+    h4 {
+        @include font(rem(24), 24px, weight(medium), 1, color(grey-200));
+    }
+
+    p {
+        @include font(rem(37), font(m), $base-font--weight, 26px, color(black));
+    }
+
+    .form_field {
+        margin: 0 0 rem(40);
+    }
+
+    > *:last-child {
+        margin: 0;
+    }
+
+    &-bg {
+        content: "";
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, .7);
+        z-index: 999;
+    }
+}
+
+.password-reset {
+    padding: rem(50);
+    background: color(off-white) url('/assets/graphics/proffesional-care-bg.svg') 50% / cover;
+
+    .modal-password-reset {
+        max-width: 500px;
+
+        h3 {
+            margin: 0 0 rem(10);
+        }
+
+        p {
+            @include font(rem(37), font(m), $base-font--weight, 26px, color(black));
+        }
+    }
+
+    .modal-reset-password {
+        transform: none;
+    }
+}

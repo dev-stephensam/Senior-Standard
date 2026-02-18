@@ -1,0 +1,381 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Conference
+\***************/
+
+.page-content [data-content-element-type-alias="conferenceStickyBookButton"] {
+    display: none;
+    position: fixed !important;
+    top: 325px;
+    right: 0;
+    padding: 25px 20px 25px 45px !important;
+    width: 166px;
+    height: 104px;
+    background: url(/assets/conference/2025/book-short-bg.svg) 50% / cover;
+    z-index: 3;
+
+    a {
+        display: inline-block;
+        @include font(0, rem(24), weight(bold), 1, color(white));
+
+        span:first-child::after {
+            content: url('/assets/conference/2025/arrow-white.svg');
+            margin: 0 0 0 rem(5);
+        }
+
+        &:hover {
+            color: color(white);
+        }
+    }
+
+    @media all and (min-width: 768px) {
+        display: block;
+    }
+}
+
+.conference-book {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: rem(18) 0 0;
+    padding: rem(18) rem(30);
+    width: 290px;
+    height: 58px;
+    @include font(0, rem(18), weight(bold), 1, color(white));
+    background: url('/assets/conference/2025/book-long-bg.svg') 50% / cover;
+    color: color(white);
+    text-transform: uppercase;
+
+    &:hover {
+        color: darken(color(white), 5%);
+    }
+
+    &::after {
+        content: url('/assets/conference/2025/arrow-white.svg');
+    }
+}
+
+.conference-2025 {
+
+    &-intro {
+
+        > .umb-block-grid__area-container {
+            max-width: 1015px !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(0, rem(38), weight(bold), 46px, #184380);
+        }
+
+        p {
+            @include font(0, rem(16), weight(regular), 30px, #335383);
+        }
+
+        .umb-block-grid__layout-item > * {
+            margin: rem(38) 0 0;
+
+            &:first-child {
+                margin: 0;
+            }
+        }
+
+        @media all and (min-width: 1200px) {
+            padding-top: rem(105);
+            padding-bottom: rem(105);
+        }
+    }
+
+    &-ctas {
+        background-color: #1C4B8E;
+
+        .ctas {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 45px;
+
+            @media all and (min-width: 768px) {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            @media all and (min-width: 1200px) {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .cta {
+            border-radius: rem(8);
+            background-color: #3666AC;
+
+            * {
+                color: color(white);
+            }
+
+            &-head, &-body, &-footer {
+                padding-right: rem(40);
+                padding-left: rem(40);
+            }
+
+            &-head {
+                padding-top: rem(45);
+                padding-bottom: rem(60);
+
+                label {
+                    @include font(0, rem(18), weight(medium), 20px, #AACCFF);
+
+                    @media all and (min-width: 1540px) {
+                        @include font(0, rem(24), weight(medium), 29px, #AACCFF);
+                    }
+                }
+
+                h4 {
+                    margin: rem(30) 0 0;
+                    @include font(0, rem(23), weight(bold), 30px, color(white));
+
+                    @media all and (min-width: 1540px) {
+                        @include font(0, rem(34), weight(bold), 41px, color(white));
+                    }
+                }
+            }
+
+            &-image-wrapper {
+
+                img {
+                    object-fit: cover;
+                }
+
+                @media all and (min-width: 768px) {
+                    height: 300px;
+                }
+
+                @media all and (min-width: 1200px) {
+                    height: 345px;
+                }
+            }
+
+            &-body {
+                padding-top: rem(65);
+
+                h6 {
+                    @include font(0, rem(18), weight(bold), 42px, color(white));
+                }
+            }
+
+            &-programme {
+                margin: rem(35) 0 0;
+
+                p {
+                    border-top: 1px solid #AACCFF;
+                    margin: rem(20) 0 0;
+                    padding: rem(20) 0 0;
+                    @include font(0, rem(16), weight(regular), 24px, color(white));
+
+                    strong {
+                        color: #AACCFF;
+                    }
+
+                    &:first-child {
+                        border: 0;
+                        margin: 0;
+                        padding: 0;
+                    }
+                }
+            }
+
+            &-footer {
+                padding-bottom: rem(55);
+            }
+
+            &-buttons {
+                margin: rem(60) 0 0;
+
+                .button {
+                    margin: rem(20) 0 0;
+                    padding-right: rem(40);
+                    padding-left: rem(40);
+                    width: 100%;
+
+                    &-gallery {
+                        border: 1px solid #1C4B8E;
+                        background-color: transparent;
+
+                        &:hover {
+                            background-color: #1C4B8E;
+                        }
+
+                        @media all and (min-width: 1650px) {
+                            margin: 0 0 0 rem(18);
+                        }
+                    }
+
+                    &:first-child {
+                        margin: 0;
+                    }
+
+                    @media all and (min-width: 1650px) {
+                        width: initial;
+                    }
+                }
+
+                @media all and (min-width: 1650px) {
+                    display: flex;
+                }
+            }
+        }
+
+        @media all and (min-width: 1200px) {
+            padding-top: rem(95);
+            padding-bottom: rem(95);
+        }
+    }
+
+    &-book { //33/66
+        padding: 0;
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 rem(60) !important;
+            @include font(0, rem(38), weight(bold), 46px, #184380);
+        }
+
+        p {
+            @include font(0, rem(14), weight(regular), 21px, #184380);
+
+            strong {
+                @include font(0, rem(16), weight(bold), 30px, #184380);
+            }
+        }
+
+        a:not(.conference-book) {
+            @include font(0, rem(16), weight(semi), 30px, color(secondary));
+        }
+
+        li {
+            position: relative;
+            padding: 0 0 0 rem(24);
+            @include font(0, rem(16), weight(regular), 30px, #184380);
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 10px;
+                left: 0;
+                border-radius: 50%;
+                width: rem(8);
+                height: rem(8);
+                background-color: color(secondary);
+            }
+
+            &:first-child {
+                margin: 0 !important;
+            }
+        }
+
+        section {
+            padding: 0;
+        }
+
+        > .umb-block-grid__area-container {
+            gap: 0;
+
+            > .umb-block-grid__area {
+                margin: 0;
+                padding: rem(40) rem(15);
+
+                &:first-child { //33
+                    background-color: color(off-white);
+                }
+
+                &:last-child { //66
+                    background-color: #E8E8E8;
+
+                    > .umb-block-grid__layout-container {
+                        display: block;
+
+                        > .umb-block-grid__layout-item {
+                            margin: 0;
+
+                            &[data-content-element-type-alias="twoColumnBlock"] {
+
+                                > section > .umb-block-grid__area-container {
+                                    gap: 35px;
+
+                                    @media all and (min-width: 1200px) {
+                                        gap: 60px;
+                                    }
+                                }
+
+                                &:last-child {
+                                    margin: rem(35) 0 0;
+                                    border-top: 1px solid #AACCFF;
+                                    padding: rem(35) 0 0;
+
+                                    small {
+                                        display: block;
+                                        @include font(0, rem(14), weight(regular), 20px, #184380);
+                                    }
+
+                                    p {
+                                        @include font(0, rem(16), weight(regular), 25px, #184380);
+                                    }
+
+                                    > section > .umb-block-grid__area-container > .umb-block-grid__area:last-child {
+                                        display: flex;
+
+                                        > .umb-block-grid__layout-container {
+                                            margin: auto 0 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                @media all and (min-width: 1200px) {
+                    padding: rem(80) rem(40);
+                }
+
+                @media all and (min-width: 1600px) {
+                    padding: rem(95) rem(120);
+                }
+            }
+        }
+
+        .umb-block-grid__layout-item {
+            margin: 0;
+
+            > * {
+                margin: rem(25) 0 0;
+
+                &:first-child {
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    &-venue {
+
+        h1, h2, h3, h4, h5, h6 {
+            @include font(0, rem(38), weight(bold), 46px, #184380);
+        }
+
+        p {
+            @include font(0, rem(16), weight(regular), 30px, #335383);
+        }
+
+        .umb-block-grid__layout-item > * {
+            margin: rem(30) 0 0;
+
+            &:first-child {
+                margin: 0;
+            }
+        }
+
+        @media all and (min-width: 1200px) {
+            padding-top: rem(95);
+            padding-bottom: rem(95);
+        }
+    }
+}

@@ -1,0 +1,44 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Pagination
+\***************/
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: rem(40) 0 0;
+
+    li {
+        margin: 0 spacing(xxs);
+        cursor: pointer;
+
+        &.active a {
+            border-bottom: 1px solid color(primary);
+            font-weight: weight(bold);
+            color: color(primary);
+        }
+    }
+
+    a {
+        padding: 0 spacing(xxs) spacing(xxs);
+        @include font(0, font(xs), weight(regular), 1, color(black));
+    }
+
+    &__link {
+
+        &--prev {
+            margin-left: 0 !important;
+        }
+
+        &--next {
+            margin-right: 0 !important;
+        }
+
+        &--selected a {
+            font-weight: weight(bold);
+        }
+    }
+}

@@ -1,0 +1,36 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   GIT
+\***************/
+
+.page-content .get-in-touch {
+    top: 150px;
+    right: 0;
+    padding: rem(20) rem(35);
+    background: color(secondary);
+    transform: rotate(270deg);
+    transform-origin: bottom right;
+    z-index: 99;
+
+    img {
+        margin: 0 rem(15) 0 0;
+
+        @include responsive(margin, 0, tablet);
+    }
+
+    span {
+        @include font(0, $base-font--size, weight(bold), 1, color(white));
+
+        @include responsive(display, none, tablet);
+    }
+
+    @include device(tablet) {
+        top: initial;
+        right: 20px;
+        bottom: 20px;
+        padding: rem(15);
+        transform: none;
+    }
+}

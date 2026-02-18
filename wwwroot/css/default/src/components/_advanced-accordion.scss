@@ -1,0 +1,103 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Advanced Accordion
+\***************/
+
+.advanced-accordion {
+    .content {
+        &-heading {
+            border-top: 1px solid #707070;
+            padding: rem(25) rem(30);
+            cursor: pointer;
+
+            * {
+                @include font(0, rem(24), weight(bold), 1, color(black));
+
+                @include responsive(font-size, rem(18), phone);
+            }
+
+            h4 {
+                @include responsive(padding, 0 rem(30) 0 0, phone);
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: rem(30);
+                width: 14px;
+                height: 14px;
+                transform: translateY(-50%);
+                background-image: url('/assets/icons/accordion-plus.svg');
+            }
+
+            &.open {
+                background: color(primary2);
+
+                * {
+                    color: color(white);
+                }
+
+                &::after {
+                    background-image: url('/assets/icons/accordion-minus.svg');
+                }
+            }
+        }
+
+        &-item {
+            &s {
+                display: none;
+                margin: 0;
+                padding: rem(65) rem(80) rem(120);
+
+                ul {
+                    display: grid;
+                    grid-auto-columns: 1fr;
+                    grid-template-columns: 1fr 1fr 1fr;
+                    grid-template-rows: 1fr;
+                    gap: 0px 165px;
+                    grid-template-areas: ". . .";
+
+                    @include responsive(gap, 50px, laptop);
+
+                    @include device(ipad) {
+                        grid-template-columns: 1fr 1fr;
+                        grid-template-areas: ". ." ". .";
+                    }
+
+                    @include device(tablet) {
+                        grid-template-columns: 1fr;
+                        grid-template-areas: ". " ". " ".";
+                    }
+                }
+
+                @include responsive(padding, rem(30), ipad);
+            }
+
+            &-head {
+                margin: 0 0 rem(22);
+            }
+
+            img {
+                width: 106px;
+                height: 106px;
+            }
+
+            &-title {
+                margin: 0 0 rem(25);
+            }
+
+            &-about {
+                p {
+                    margin: 0;
+                }
+
+                .button {
+                    margin: rem(45) 0 0;
+                }
+            }
+        }
+    }
+}

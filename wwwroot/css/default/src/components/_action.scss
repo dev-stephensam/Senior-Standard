@@ -1,0 +1,58 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Action
+\***************/
+
+.action {
+    padding: rem(50);
+    background: url(/assets/graphics/action-section-bg.svg);
+    @include mask-blue;
+
+    &__item {
+        @include flex-y-center-center;
+        border-right: 1px solid #fff;
+        margin: auto;
+        padding: rem(50) 0;
+
+        > * {
+            color: color(white);
+            text-align: center;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            width: 288px;
+            @include font(rem(30), font(l), weight(bold), 40px, color(white));
+
+            @include responsive(width, 100%, phone);
+        }
+
+        &:last-of-type {
+            border: 0;
+
+            @include device(tablet) {
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        @include device(tablet) {
+            border: 0;
+            border-bottom: 1px solid #fff;
+            margin: 0 0 rem(30);
+            padding: 0 0 rem(30);
+        }
+    }
+
+    .two-col {
+        width: 50%;
+
+        @include responsive(width, 100%, tablet);
+    }
+
+    @include device(tablet) {
+        display: block;
+        padding: rem(30);
+    }
+}

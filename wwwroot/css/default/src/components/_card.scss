@@ -1,0 +1,66 @@
+﻿@import "../helpers/_mixins";
+@import "../helpers/_functions";
+
+/***************\
+   Card
+\***************/
+
+.areas {
+    margin: -15px;
+
+    @media all and (min-width: 1200px) {
+        margin: 0;
+    }
+}
+
+.card-pointed {
+    filter: drop-shadow(0px 4px 5px #0000004d);
+    -webkit-filter: drop-shadow(0px 4px 7px #0000004d);
+    -moz-filter: drop-shadow(0px 8px 7px #0000004d);
+    background: none;
+    padding: 15px;
+    flex: 100%;
+
+    .inner {
+        padding: rem(30) rem(30) rem(120);
+        clip-path: polygon(0% 0%, 100% 0, 100% 85%, 50% 100%, 0 85%);
+
+        @media all and (min-width: 576px) {
+            padding: rem(110) rem(50) rem(120);
+        }
+    }
+
+    ul li {
+        position: relative;
+        margin: 0 0 rem(30);
+        padding: 0 0 0 rem(24);
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0.6rem;
+            left: 0;
+            border-radius: 50%;
+            width: rem(11);
+            height: rem(11);
+            background: color(mask-blue);
+        }
+    }
+
+    .button, img {
+        margin: rem(30) 0 0;
+    }
+
+    @media all and (min-width: 768px) {
+        flex: 50%;
+    }
+
+    @media all and (min-width: 1024px) {
+        flex: 33.3%;
+    }
+
+    @media all and (min-width: 1200px) {
+        flex: 20%;
+        padding: 0;
+    }
+}
